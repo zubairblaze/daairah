@@ -1,0 +1,63 @@
+/* Daairah design tokens, generated from design-system/project/tokens.json. Edit the JSON, not this file. */
+:root, [data-chapter="light"] {
+  --surface: #F8F3F2;
+  --surface-raised: #FFFFFF;
+  --ink: #141010;
+  --ink-muted: #5E5452;
+  --hairline: rgba(20, 16, 16, 0.15);
+  --control-border: #8A7F7C;
+  --daairah-red: #D2251F;
+  --red-deep: #A8190F;
+  --on-red: #FFFFFF;
+  --chapter-white: #F8F3F2;
+  --chapter-oxblood: #22100E;
+  --chapter-night: #0E0B0A;
+  --night-panel: #1B1615;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 96px;
+  --space-9: 160px;
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-lg: 22px;
+  --radius-xl: 28px;
+  --radius-chapter: 48px;
+  --radius-pill: 999px;
+  --z-content: 1;
+  --z-reel: 3;
+  --z-nav: 50;
+  --z-menu: 80;
+  --z-cursor: 90;
+  --z-loader: 100;
+  --font-display: "Onest", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-text: "Onest", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --gutter: clamp(16px, 3.2vw, 48px);
+  --chapter-pad: clamp(80px, 12vw, 160px);
+  --ease-out: cubic-bezier(.2, .8, .2, 1);
+}
+[data-chapter="dark"] {
+  --surface: #0E0B0A;
+  --surface-raised: #1B1615;
+  --ink: #F4EDEB;
+  --ink-muted: #B3A6A1;
+  --hairline: rgba(244, 237, 235, 0.2);
+  --control-border: #7D706C;
+}
+
+.t-display { font-family: var(--font-display); font-size: 96px; line-height: 1.02; font-weight: 500; letter-spacing: -0.035em; }
+.t-display-accent { font-family: var(--font-display); font-size: 96px; line-height: 1.02; font-weight: 500; letter-spacing: -0.035em; color: var(--daairah-red); }
+.t-headline { font-family: var(--font-display); font-size: 72px; line-height: 1.04; font-weight: 500; letter-spacing: -0.035em; }
+.t-statement { font-family: var(--font-display); font-size: 56px; line-height: 1.12; font-weight: 500; letter-spacing: -0.025em; }
+.t-title { font-family: var(--font-display); font-size: 44px; line-height: 1.08; font-weight: 500; letter-spacing: -0.035em; }
+.t-card-title { font-family: var(--font-display); font-size: 30px; line-height: 1.1; font-weight: 500; letter-spacing: -0.025em; }
+.t-numeral { font-family: var(--font-display); font-size: 104px; line-height: 1; font-weight: 500; letter-spacing: -0.04em; }
+.t-lead { font-family: var(--font-text); font-size: 19px; line-height: 1.5; font-weight: 400; }
+.t-body { font-family: var(--font-text); font-size: 17px; line-height: 1.55; font-weight: 400; }
+.t-ui { font-family: var(--font-text); font-size: 15px; line-height: 1.35; font-weight: 500; }
+.t-caption { font-family: var(--font-text); font-size: 14px; line-height: 1.4; font-weight: 500; }
+.t-tag { font-family: var(--font-text); font-size: 13px; line-height: 1.3; font-weight: 500; }
