@@ -1,0 +1,61 @@
+# daairah.com on cPanel (Apache / LiteSpeed)
+# This replaces the old WordPress .htaccess. Upload it with the site into public_html.
+
+Options -Indexes
+DirectoryIndex index.html
+ErrorDocument 404 /404.html
+
+<IfModule mod_rewrite.c>
+RewriteEngine On
+RewriteBase /
+
+# HTTPS and www -> daairah.com are already handled by Cloudflare.
+# Only enable these if the site is ever served without Cloudflare
+# (with Cloudflare SSL set to "Flexible" they would cause a redirect loop).
+# RewriteCond %{HTTPS} off
+# RewriteRule ^ https://daairah.com%{REQUEST_URI} [L,R=301]
+# RewriteCond %{HTTP_HOST} ^www\.daairah\.com$ [NC]
+# RewriteRule ^ https://daairah.com%{REQUEST_URI} [L,R=301]
+
+# 301s from the old WordPress site
+RewriteRule ^(profolio|case-studies|category/case-studies)/?$ /work/ [L,R=301,NC]
+RewriteRule ^(zephyr|corio|gun-smoke)/?$ /work/$1/ [L,R=301,NC]
+RewriteRule ^(profile|company-profile)/?$ /about/ [L,R=301,NC]
+RewriteRule ^daairah-info-form/?$ /contact/ [L,R=301,NC]
+
+# Old WordPress paths that no longer exist
+RewriteRule ^(feed|comments/feed|category/.*|author/.*)/?$ / [L,R=301,NC]
+RewriteRule ^wp-sitemap\.xml$ /sitemap-index.xml [L,R=301,NC]
+RewriteRule ^(wp-admin|wp-login\.php|xmlrpc\.php)(/.*)?$ - [G,L,NC]
+
+# Add the trailing slash to folder pages: /about -> /about/
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteCond %{REQUEST_URI} !/$
+RewriteRule ^(.*)$ /$1/ [L,R=301]
+</IfModule>
+
+# Compression
+<IfModule mod_deflate.c>
+AddOutputFilterByType DEFLATE text/html text/css application/javascript text/javascript application/json image/svg+xml application/xml text/xml text/plain
+</IfModule>
+
+# Caching: hashed build files forever, pages always fresh
+<IfModule mod_headers.c>
+<FilesMatch "\.(html|xml|txt)$">
+Header set Cache-Control "no-cache"
+</FilesMatch>
+<If "%{REQUEST_URI} =~ m#^/_astro/#">
+Header set Cache-Control "public, max-age=31536000, immutable"
+</If>
+<FilesMatch "\.(jpg|jpeg|png|webp|svg|ico|woff2)$">
+Header append Vary Accept-Encoding
+</FilesMatch>
+Header always set X-Content-Type-Options "nosniff"
+Header always set Referrer-Policy "strict-origin-when-cross-origin"
+Header always set X-Frame-Options "SAMEORIGIN"
+</IfModule>
+
+<IfModule mod_mime.c>
+AddType font/woff2 .woff2
+AddType image/webp .webp
+</IfModule>

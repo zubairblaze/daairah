@@ -58,7 +58,17 @@ There is no server. The form opens a pre-filled email to info@daairah.com ("Send
 
 ### Redirects
 
-Old WordPress URLs (`/profolio/`, `/case-studies/`, `/zephyr/`, `/corio/`, `/gun-smoke/` and others) are listed in `astro.config.mjs`. Astro writes a redirect page for each, and `public/_redirects` gives real 301s on Netlify or Cloudflare Pages. On another host, copy the same list into its redirect settings.
+Old WordPress URLs (`/profolio/`, `/case-studies/`, `/zephyr/`, `/corio/`, `/gun-smoke/` and others) are listed in `astro.config.mjs`. Astro writes a redirect page for each, and `public/_redirects` gives real 301s on Netlify or Cloudflare Pages. On cPanel, `public/.htaccess` does the same (keep it in step with the list).
+
+## Deploy on cPanel
+
+1. `npm run build`, then zip the *contents* of `dist/` (including the hidden `.htaccess`).
+2. In cPanel, back up the current site (Files › Backup, or compress `public_html` in File Manager) and export the WordPress database.
+3. Move the old WordPress files out of `public_html` (into a folder outside it), so none are served alongside the new site.
+4. Upload the zip into `public_html`, extract it, and delete the zip. `index.html` and `.htaccess` must sit directly in `public_html`.
+5. In Cloudflare, purge the cache, then check `/`, `/work/`, `/zephyr` (should 301 to `/work/zephyr/`) and a missing page (custom 404).
+
+`public/.htaccess` holds the old-URL 301s, the custom 404, trailing slashes, compression and caching. HTTPS and www are left to Cloudflare; rules for them are in the file, commented out.
 
 ## Before launch
 
