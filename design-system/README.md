@@ -29,29 +29,26 @@ The page background changes colour as you scroll, easing over 0.7s when a chapte
 |---|---|---|
 | Studio White | `chapter-white` | Hero, clients, studio statement, quotes |
 | Oxblood | `chapter-oxblood` | The Work chapter and the menu overlay |
-| Night | `chapter-night` | Services, the loader, behind full-bleed reels |
-| Red | `chapter-red` | The contact chapter and footer, rising over the page with radius-chapter top corners |
+| Night | `chapter-night` | Services, the loader, behind full-bleed reels, and the contact chapter and footer, which rise over the page with radius-chapter top corners |
 
 Within a chapter the semantic tokens apply: `surface`, `ink`, `ink-muted`, `hairline`, `control-border`. The Studio White theme maps to the light chapters and the Night theme to the dark ones.
 
-**The Red Is Earned Rule.** daairah-red appears in three places:
-- the ring (loader, cursor, progress, hero frame);
-- the one primary action on screen;
-- the closing contact chapter, where it takes over the whole surface.
+**The Red Means Act Rule.** daairah-red is for actions and highlights, never for surfaces:
+- actions: the primary pill, the submit button, selected chips and filters, hover fills on round buttons, focus rings;
+- highlights: the ring (loader, cursor, progress, hero frame), the rotating word in the hero line, the dot after proof numerals, the logo dot.
 
-Everywhere else it stays off: no red headings, no red borders, no red text below 17px. On Studio White, use red-deep for small red text.
+It never fills a section, a footer or a large panel. A full red surface reads as an alarm and tires the eye. Everywhere else it stays off: no red body headings, no red borders at rest, no red text below 17px. On Studio White, use red-deep for small red text.
 
 **The Client Colour Rule.** The project cards carry the colour. Each project is framed in its client's own brand colour, so the Work grid reads as a wall of brands. The system's neutrals stay quiet so those colours can be loud.
 
 ### Typography
 
-- **Bodoni Moda** (display): high-contrast didone, set at regular weight, never bold. Used for headlines, statements, quotes, card titles and numerals.
-- **Hanken Grotesk** (text): a clean grotesk for body, UI and labels.
+- **Onest** is the one family. Headlines, statements, quotes, card titles and numerals use weight 500 with tight tracking (-0.035em on display sizes, -0.025em on statements and card titles). Body, UI and labels use 400 to 600.
 
-They pair on a clear contrast axis: a thin-and-thick serif against a quiet sans.
+One grotesk with weight contrast reads as a digital media studio: confident and clear, not fashion or luxury. Hierarchy comes from size and weight, not from a second typeface.
 
-- The display ceiling is 96px (clamp(48px, 8vw, 96px)). Letter-spacing is no tighter than -0.01em. Use `text-wrap: balance` on headings.
-- **The One Italic Rule.** Italic appears only in the rotating word of the hero line ("We take brands *all the way round*."). It is never used for emphasis anywhere else.
+- The display ceiling is 96px (clamp(48px, 8vw, 96px)). Letter-spacing is no tighter than -0.04em (numerals only). Use `text-wrap: balance` on headings.
+- **No italics.** The rotating word in the hero line ("We take brands **all the way round**.") is set apart by daairah-red, not by style. Nothing on the site is italic.
 - Body text has a 65ch measure. On dark grounds, line-height rises to 1.62.
 
 ### Layout
@@ -72,7 +69,7 @@ The work is the imagery.
 
 ### Elevation
 
-The system is flat. Depth comes from chapter colour, overlap and motion: the reel opening over the hero, the red contact chapter rising over the page. Nothing uses drop shadows; the only translucent layer is the dark tag behind image labels.
+The system is flat. Depth comes from chapter colour, overlap and motion: the reel opening over the hero, the night contact chapter rising over the page. Nothing uses drop shadows; the only translucent layer is the dark tag behind image labels.
 
 ### Motion
 
@@ -89,7 +86,7 @@ Motion is choreographed and scroll-driven, built with GSAP + ScrollTrigger and L
 | Pinned sideways | Services pin and slide left as you scroll, and the red ring fills | Scrubbed, scrub 1 |
 | Word fill | The statement fills word by word as you read | Scrubbed, opacity 0.16 to 1 |
 | Count up | Numerals count once on view | 1.8s power2.out |
-| Chapter rise | The red contact panel lifts and widens, and its corners settle | Scrubbed |
+| Chapter rise | The night contact panel lifts and widens, and its corners settle | Scrubbed |
 | Menu circle | The menu opens as a circle from the menu button | 0.9s power3.inOut |
 
 Easing is always exponential out (power3/power4, or cubic-bezier(.2,.8,.2,1)). Never use bounce or elastic.

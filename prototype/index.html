@@ -7,9 +7,9 @@
 <meta name="claude:search" content="A scrolling homepage prototype for a creative agency. The page plays like a film: a red ring loader, a reel that opens from a circle to full screen, a client marquee, a shelf of project cards, a pinned sideways services section, a word-by-word statement, quotes and a red contact panel. The background shifts between warm white, oxblood, near-black and red as you scroll.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--paper:#F8F3F2;--ink:#141010;--red:#D2251F;--ox:#22100E;--night:#0E0B0A;--cream:#F4EDEB;--serif:'Bodoni Moda',Didot,'Times New Roman',serif;--sans:'Hanken Grotesk',system-ui,sans-serif;--g:clamp(16px,3.2vw,48px)}
+:root{--paper:#F8F3F2;--ink:#141010;--red:#D2251F;--ox:#22100E;--night:#0E0B0A;--cream:#F4EDEB;--disp:'Onest',system-ui,sans-serif;--sans:'Onest',system-ui,sans-serif;--g:clamp(16px,3.2vw,48px)}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:auto}
 html.lenis,html.lenis body{height:auto}
@@ -19,7 +19,7 @@ img{display:block;max-width:100%}
 a{color:inherit;text-decoration:none}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 :focus-visible{outline:2px solid var(--red);outline-offset:3px}
-h1,h2,h3{font-family:var(--serif);font-weight:400;margin:0;line-height:1.02;letter-spacing:-.01em}
+h1,h2,h3{font-family:var(--disp);font-weight:500;margin:0;line-height:1.04;letter-spacing:-.035em}
 .wrap{max-width:1440px;margin:0 auto;padding:0 var(--g)}
 .note{font-size:14px;color:#5E5452}
 #work .note{color:#B3A6A1}
@@ -30,10 +30,10 @@ h1,h2,h3{font-family:var(--serif);font-weight:400;margin:0;line-height:1.02;lett
 #load .pct{position:absolute;bottom:var(--g);right:var(--g);font:500 14px var(--sans);opacity:.6}
 
 /* nav */
-nav{position:fixed;inset:0 0 auto;z-index:50;display:flex;align-items:center;justify-content:space-between;padding:18px var(--g);transition:color .4s}
-nav .logo{height:28px;width:auto}
-nav .lt{display:none}
-body.light nav .dk{display:none}body.light nav .lt{display:block}
+nav{position:fixed;inset:0 0 auto;z-index:50;display:flex;align-items:center;justify-content:space-between;padding:18px var(--g);transition:color .4s,background .4s,padding .4s}
+body.scrolled nav{padding-top:12px;padding-bottom:12px;background:rgba(248,243,242,.94);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}body.scrolled:not(.light) nav{background:rgba(14,11,10,.9)}
+nav .logo{display:block;height:46px;width:auto}
+@media(max-width:800px){nav .logo{height:36px}}
 nav ul{display:flex;gap:6px;list-style:none;margin:0;padding:0}
 nav ul a,.pill{display:inline-flex;align-items:center;gap:8px;padding:9px 16px;border-radius:99px;border:1px solid transparent;font-size:15px;font-weight:500;transition:border-color .25s,background .25s,color .25s}
 nav ul a:hover{border-color:currentColor}
@@ -50,7 +50,6 @@ body:not(.light) nav{color:var(--cream)}
 #cur span{font:600 13px var(--sans);color:#fff;opacity:0;transition:opacity .2s}
 #cur.on{width:96px;height:96px;margin:-48px 0 0 -48px;background:var(--red)}
 #cur.on span{opacity:1}
-body.redzone #cur{border-color:#fff}body.redzone #cur.on{background:var(--ink)}
 @media(hover:none){#cur{display:none}}
 
 /* hero */
@@ -59,14 +58,14 @@ body.redzone #cur{border-color:#fff}body.redzone #cur.on{background:var(--ink)}
 .hhead h1{font-size:clamp(48px,8vw,96px)}
 .line{display:block;overflow:hidden;padding-bottom:.08em}
 .line>span{display:block}
-.rot{position:relative;display:block;height:1.1em;overflow:hidden;font-style:italic}
-.rot b{position:absolute;left:0;top:0;font-weight:400;white-space:nowrap}
+.rot{position:relative;display:block;height:1.1em;overflow:hidden;color:var(--red)}
+.rot b{position:absolute;left:0;top:0;font-weight:500;white-space:nowrap}
 .hhead p{max-width:34ch;margin:28px 0 0;font-size:clamp(16px,1.3vw,19px)}
 .reel{position:absolute;inset:0;z-index:3;overflow:hidden;background:var(--night)}
 .reel img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0}
 .reel img.on{opacity:1}
 .reel .cap{position:absolute;left:var(--g);bottom:var(--g);color:#fff;font-size:15px;display:flex;gap:12px;align-items:center;opacity:0}
-.reel .cap b{font:400 clamp(28px,3vw,44px)/1 var(--serif)}
+.reel .cap b{font:500 clamp(28px,3vw,44px)/1 var(--disp)}
 .ring{position:absolute;z-index:4;pointer-events:none}
 .ring svg{width:100%;height:100%;overflow:visible}
 .ring text{font:500 11px var(--sans);letter-spacing:.06em;fill:var(--ink)}
@@ -81,7 +80,7 @@ body.redzone #cur{border-color:#fff}body.redzone #cur.on{background:var(--ink)}
 .mq .tr{display:flex;width:max-content;animation:mq 50s linear infinite}
 .mq.rev .tr{animation-direction:reverse;animation-duration:60s}
 .mq:hover .tr{animation-play-state:paused}
-.mq a{display:flex;align-items:center;gap:14px;padding:0 28px;font:400 clamp(30px,4.4vw,56px)/1.2 var(--serif);color:#8A7F7C;transition:color .3s;white-space:nowrap}
+.mq a{display:flex;align-items:center;gap:14px;padding:0 28px;font:500 clamp(30px,4.4vw,56px)/1.2 var(--disp);color:#8A7F7C;transition:color .3s;white-space:nowrap}
 .mq a::before{content:"";width:.5em;height:.5em;border-radius:50%;background:var(--red);transform:scale(0);transition:transform .35s cubic-bezier(.2,.8,.2,1)}
 .mq a:hover{color:var(--ink)}.mq a:hover::before{transform:scale(1)}
 @keyframes mq{to{transform:translateX(-50%)}}
@@ -115,7 +114,7 @@ body.redzone #cur{border-color:#fff}body.redzone #cur.on{background:var(--ink)}
 .shelf.off{display:none}.spines.on{display:flex}
 .sp{display:flex;align-items:center;justify-content:space-between;gap:20px;border-radius:14px;padding:0 clamp(18px,2.4vw,32px);color:var(--c);overflow:hidden;transition:min-height .5s cubic-bezier(.2,.8,.2,1),margin .5s cubic-bezier(.2,.8,.2,1)}
 .sp .st{font-size:clamp(15px,1.3vw,18px);font-weight:500}
-.sp .nm{font:400 clamp(30px,4vw,64px)/1 var(--serif);white-space:nowrap}
+.sp .nm{font:500 clamp(30px,4vw,64px)/1 var(--disp);white-space:nowrap}
 .sp .th{width:0;height:100px;border-radius:10px;overflow:hidden;transition:width .5s cubic-bezier(.2,.8,.2,1);flex:none}
 .sp .th img{width:220px;height:100%;object-fit:cover}
 .sp .rt{display:flex;align-items:center;gap:20px}
@@ -144,10 +143,10 @@ body.redzone #cur{border-color:#fff}body.redzone #cur.on{background:var(--ink)}
 
 /* studio */
 #studio{padding:clamp(110px,14vw,200px) 0 clamp(80px,10vw,140px)}
-.say{font:400 clamp(32px,4.4vw,68px)/1.12 var(--serif);max-width:22ch;margin:0}
+.say{font:500 clamp(32px,4.4vw,68px)/1.12 var(--disp);max-width:22ch;margin:0}
 .say .w{opacity:.16}
 .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--g);margin-top:clamp(64px,8vw,120px);border-top:1px solid rgba(20,16,16,.15);padding-top:32px}
-.stats b{display:block;font:400 clamp(56px,8vw,128px)/1 var(--serif);color:var(--red)}
+.stats b{display:block;font:500 clamp(56px,7vw,104px)/1 var(--disp);letter-spacing:-.04em;color:var(--ink)}.stats b::after{content:"";display:inline-block;width:.14em;height:.14em;margin-left:.06em;border-radius:50%;background:var(--red)}
 .stats span{font-size:16px}
 @media(max-width:600px){.stats{grid-template-columns:1fr}}
 
@@ -164,44 +163,44 @@ body.redzone #cur{border-color:#fff}body.redzone #cur.on{background:var(--ink)}
 .qs{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;gap:var(--g)}
 .qs::-webkit-scrollbar{display:none}
 .q{flex:none;width:100%;scroll-snap-align:start;display:grid;grid-template-columns:minmax(0,3fr) minmax(0,1fr);gap:var(--g);align-items:end}
-.q blockquote{margin:0;font:400 clamp(30px,3.8vw,58px)/1.12 var(--serif)}
+.q blockquote{margin:0;font:500 clamp(30px,3.8vw,58px)/1.12 var(--disp)}
 .q footer{font-size:16px}.q footer b{display:block;font-size:20px}
 @media(max-width:700px){.q{grid-template-columns:1fr}}
 
 /* contact */
 #contact{padding-top:40px}
-.panel{background:var(--red);color:#fff;border-radius:48px 48px 0 0;padding:clamp(80px,10vw,150px) 0 32px;transform-origin:50% 0}
+.panel{background:var(--night);color:var(--cream);border-radius:48px 48px 0 0;padding:clamp(80px,10vw,150px) 0 32px;transform-origin:50% 0}
 .panel h2{font-size:clamp(48px,8vw,96px);max-width:11ch}
 form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px var(--g);margin-top:clamp(48px,6vw,90px);max-width:1100px}
 fieldset{grid-column:1/-1;border:0;margin:0;padding:0}
 legend,label{font-size:15px;font-weight:500;margin-bottom:12px;display:block}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
-.chips button{min-height:44px;padding:10px 18px;border:1px solid #fff;border-radius:99px;font-size:15px;transition:background .25s,color .25s}
-.chips button[aria-pressed=true]{background:#fff;color:var(--red)}
-input,textarea{width:100%;background:none;border:0;border-bottom:1.5px solid #fff;color:#fff;font:16px var(--sans);padding:10px 0;border-radius:0}
-input:focus,textarea:focus{outline:none;border-bottom-width:3px;padding-bottom:8.5px}
+.chips button{min-height:44px;padding:10px 18px;border:1px solid #7D706C;border-radius:99px;font-size:15px;transition:background .25s,color .25s}
+.chips button:hover{border-color:var(--cream)}.chips button[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}
+input,textarea{width:100%;background:none;border:0;border-bottom:1.5px solid #7D706C;color:var(--cream);font:16px var(--sans);padding:10px 0;border-radius:0}
+input:focus,textarea:focus{outline:none;border-bottom:3px solid var(--red);padding-bottom:8.5px}
 .full{grid-column:1/-1}
 .send{grid-column:1/-1;display:flex;align-items:center;gap:24px;flex-wrap:wrap}
-.send button{background:var(--ink);color:#fff;padding:20px 40px;border-radius:99px;font-size:17px;font-weight:600;transition:transform .3s}
-.send button:hover{transform:scale(1.04)}
+.send button{background:var(--red);color:#fff;padding:20px 40px;border-radius:99px;font-size:17px;font-weight:600;transition:transform .3s}
+.send button:hover{transform:scale(1.04);background:#A8190F}
 #st{font-size:15px}
-.foot{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:var(--g);margin-top:clamp(90px,10vw,160px);padding-top:28px;border-top:1px solid rgba(255,255,255,.35);font-size:15px}
-.foot b{display:block;font-size:13px;opacity:.75;font-weight:500;margin-bottom:6px}
-.foot .big{font:400 clamp(28px,3vw,44px)/1.05 var(--serif)}
-.base{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-top:48px;font-size:14px;opacity:.85}
+.foot{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:var(--g);margin-top:clamp(90px,10vw,160px);padding-top:28px;border-top:1px solid #3A302E;font-size:15px}
+.foot b{display:block;font-size:13px;color:#B3A6A1;font-weight:500;margin-bottom:6px}.foot a:hover{color:#F07A74}
+.foot .big{font:500 clamp(28px,3vw,44px)/1.05 var(--disp)}
+.base{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-top:48px;font-size:14px;color:#B3A6A1}
 @media(max-width:800px){form{grid-template-columns:1fr}.foot{grid-template-columns:1fr 1fr}.foot .big{grid-column:1/-1}}
 
 /* menu */
 #menu{position:fixed;inset:0;z-index:80;background:var(--ox);color:var(--cream);display:none;clip-path:circle(0 at 100% 0)}
 #menu .in{height:100%;display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:var(--g);padding:100px var(--g) 40px;overflow:auto}
-#menu .ml a{display:block;overflow:hidden;font:400 clamp(52px,8vw,120px)/1.02 var(--serif)}
+#menu .ml a{display:block;overflow:hidden;font:500 clamp(52px,8vw,120px)/1.02 var(--disp)}
 #menu .ml a span{display:block;transition:color .25s}
 #menu .ml a:hover span{color:var(--red)}
 #menu .mc{display:flex;flex-direction:column;gap:14px;justify-content:center}
 #menu .mc a{display:grid;grid-template-columns:120px 1fr;gap:16px;align-items:center;padding:10px;border-radius:16px;background:rgba(243,236,230,.06);transition:background .25s}
 #menu .mc a:hover{background:rgba(243,236,230,.14)}
 #menu .mc img{width:120px;height:90px;object-fit:cover;border-radius:10px}
-#menu .mc b{display:block;font:400 22px var(--serif)}
+#menu .mc b{display:block;font:500 22px var(--disp)}
 #menu .x{position:absolute;top:18px;right:var(--g);width:44px;height:44px;border-radius:50%;border:1px solid currentColor;font-size:22px}
 @media(max-width:800px){#menu .in{grid-template-columns:1fr}}
 
@@ -218,7 +217,15 @@ input:focus,textarea:focus{outline:none;border-bottom-width:3px;padding-bottom:8
 <div id="cur"><span id="curl">View</span></div>
 
 <nav>
-  <a href="#hero" aria-label="Daairah home"><img class="logo dk" src="img/logo.png" alt="Daairah"><img class="logo lt" src="img/logo-dark.png" alt="Daairah"></a>
+  <a href="#hero" aria-label="Daairah home"><svg xmlns="http://www.w3.org/2000/svg" viewBox="6 8 394 116" class="logo" role="img" aria-label="Daairah">
+<path d="M334 11.07C337.33 11.07 340.67 11.07 344 11.07C346 11.39 348 11.71 350.01 12.03C350.27 12.21 350.54 12.39 350.81 12.57C348.21 20.4 351.73 28.61 359.04 32.24C361.88 33.64 369.95 35.59 371.88 32C371.95 32.25 372.03 32.5 372.1 32.75C372.32 32.81 372.53 32.88 372.75 32.94C372.99 32.66 373.22 32.37 373.46 32.08C374.61 34.95 380.03 35.43 382.25 33.64C382.85 33.75 383.45 33.87 384.04 33.98C388.88 39.44 391.64 47.15 393.2 54.12C403.2 98.75 358.76 135.94 316.45 117.76C272.98 99.07 272.74 37.51 314.42 16.67C320.41 13.67 327.24 11.49 334 11.07Z" fill="#d42827" fill-rule="evenodd" stroke="#d42827" stroke-width="0.25" stroke-linejoin="round"/>
+<path d="M272.59 59C272.56 71.03 272.53 83.06 272.49 95.09C272.16 95.09 271.84 95.09 271.51 95.09C271.81 87.33 271.56 79.52 271.56 71.75C271.56 69.27 272.35 64.8 270.9 62.96C272.11 48.66 251.23 42.1 243.27 53.02C235.01 64.33 238 81.25 238 94.75C237.47 94.74 236.94 94.73 236.42 94.72C236.42 72.64 236.42 50.57 236.42 28.5C236.94 28.42 237.47 28.33 238 28.25C238.17 37.58 238.33 46.92 238.5 56.25C241.29 53.46 242.91 48.78 247.34 47.09C257.69 43.15 270.7 46.97 272.59 59ZM53.09 28.51C53.06 50.42 53.03 72.34 53 94.25C52.5 94.53 52 94.81 51.51 95.09C51.5 91.81 51.5 88.53 51.5 85.25C51.36 85.15 51.22 85.05 51.08 84.96C50.72 84.72 50.36 84.49 50 84.25C47.82 94.36 32.59 99.18 23.84 94.91C16.4 91.27 12.67 84.4 11.41 76.5C11.41 73 11.41 69.5 11.41 66C12.68 51.12 26.52 41.7 40.66 47.09C43.94 48.35 46.7 51.38 48.5 54.25C49.22 55.4 49.94 57.56 51.08 57.05C51.24 47.78 51.4 38.52 51.56 29.25C52.07 29 52.58 28.75 53.09 28.51ZM155.25 35C156.81 35.98 156.91 36.32 157 38.2C156.25 38.2 155.5 38.2 154.75 38.2C153.51 37.17 154.13 36.12 155.25 35ZM99.75 93C101.88 93 103.43 92.68 105 94.25C103.82 95.17 102.73 95.01 101.25 95C95.63 94.97 97.04 90.46 96.25 86.5C93.84 87.76 92.35 91.04 89.98 92.73C82.64 97.98 66.61 98.4 62.09 89.16C61.14 87.21 61 85.41 61 83.25C61 68.56 74.68 68 86.25 68C90.95 68 97.23 66.26 96.48 60.27C96.08 57 95.81 53.87 93.5 51.25C89.13 46.3 77.07 46.65 72.02 50.27C66.63 54.11 67.58 59.57 65.25 62C60.86 60.62 67.57 51.68 69.5 49.75C74.59 44.66 87.66 44.1 93.48 48.27C101.37 53.9 98.5 73.39 98.5 82.25C98.5 85.59 97.61 90.24 99.75 93ZM143.59 58C143.73 69.32 143.86 80.64 144 91.97C146.01 93.39 148.21 92.46 150 94.25C148.82 95.17 147.73 95.01 146.25 95C141.04 94.97 142.01 90.82 141.25 87C139.21 87.61 136.05 92.49 133.16 93.91C124.2 98.28 107.92 97.4 106.02 85.23C105.73 83.4 105.99 81.39 106.41 79.66C109.86 65.18 123.98 70.04 134.66 67.91C141.94 66.45 143.96 58.43 139.73 52.52C134.65 45.39 119.29 46.13 114.27 53.02C112.41 55.56 112.04 61.78 109.25 62C108.89 60.2 109.55 59.35 109.91 57.66C113.18 41.88 142.1 40.59 143.59 58ZM169.09 63.96C167.77 65.72 168.5 69.89 168.5 72.25C168.5 79.71 168.17 87.27 168.58 94.72C167.97 94.81 167.36 94.91 166.75 95C166.75 79 166.75 63 166.75 47C170.58 47.26 168.67 53.12 169.25 56C173.01 51.37 175.69 46.07 182.75 46C184.94 45.98 187.39 44.43 188 47.25C186.2 48.65 183.96 47.59 181.84 48.09C175.38 49.64 168.66 57.13 169.09 63.96ZM226.75 93C229.04 93 230.9 92.55 231.5 94.97C229.58 94.97 227.67 94.97 225.75 94.97C223.03 92.35 223.44 89.93 222.75 86.5C221.05 88.59 219.23 91.13 216.98 92.73C209.4 98.15 190.79 98.47 188.09 87.16C187.66 85.35 188 83.11 188 81.25C188 69.6 201.46 68.28 210.25 68C214.02 67.88 219.69 68.54 222.23 64.98C223.61 63.06 223.36 58.54 222.98 56.27C221.4 46.59 205.64 45.53 199.02 50.27C193.5 54.2 194.53 59.63 192.25 62C188.64 60.86 193.54 52.08 195.52 50.27C201.86 44.42 213.99 43.77 220.98 48.77C228.12 53.86 225.5 74.59 225.5 82.75C225.5 86 224.6 90.36 226.75 93ZM155.25 47C157.64 47.75 156.5 55.23 156.5 57.75C156.5 66.92 156.5 76.08 156.5 85.25C156.5 87.85 157.42 93.25 155.75 95C153.36 94.25 154.5 86.77 154.5 84.25C154.5 75.08 154.5 65.92 154.5 56.75C154.5 54.15 153.58 48.75 155.25 47ZM27.34 48.09C4.88 53.46 9.7 100.22 36.16 93.91C59.62 88.31 54.79 41.54 27.34 48.09ZM96.5 68.25C94.21 67.94 92.07 69.79 89.75 70C79.68 70.92 63 68.79 63 83.25C63 85.14 63.4 86.8 64.27 88.48C69.18 98.08 87.24 94.52 92.73 86.98C96.78 81.43 96.5 74.85 96.5 68.25ZM141.25 68C139.38 68.4 137.63 69.51 135.66 69.91C133.75 70.29 131.65 70.19 129.73 70.48C124.74 71.27 119.24 70.12 114.52 72.27C108.64 74.94 105.87 83.53 109.77 88.98C115.41 96.89 130.57 95.48 136.5 88.75C141.35 83.26 142.68 75.15 141.25 68ZM222.92 79.03C224.12 77.36 224.15 69.79 223 68.06C221.06 68.43 219.19 69.66 217.23 69.98C208.86 71.35 194.76 68.06 190.91 78.16C190.03 80.46 189.49 83.13 190.09 85.66C193.76 101.01 222.79 94.1 222.92 79.03Z" fill="currentColor" fill-rule="evenodd" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/>
+<path d="M382.11 20.55C381.91 20.64 381.7 20.73 381.5 20.82C378.13 19.01 375.43 21 372.44 22.38C370.21 21.47 368.2 19.46 366.01 18.26C361.19 15.62 356.11 13.82 350.81 12.57C350.54 12.39 350.27 12.21 350.01 12.03C353.4 9.87 353.72 5.12 359.22 2.93C371.69 -2.01 382.66 8.14 382.11 20.55Z" fill="#faeb7b" fill-rule="evenodd" stroke="#faeb7b" stroke-width="0.25" stroke-linejoin="round"/>
+<path d="M350.81 12.57C356.11 13.82 361.19 15.62 366.01 18.26C368.2 19.46 370.21 21.47 372.44 22.38C371.09 26.06 370.79 28.16 371.88 32C369.95 35.59 361.88 33.64 359.04 32.24C351.73 28.61 348.21 20.4 350.81 12.57Z" fill="#f48a4e" fill-rule="evenodd" stroke="#f48a4e" stroke-width="0.25" stroke-linejoin="round"/>
+<path d="M53.09 28.51C52.58 28.75 52.07 29 51.56 29.25C51.4 38.52 51.24 47.78 51.08 57.05C49.71 50.76 50.44 43.74 50.44 37.25C50.44 34 49.92 30.4 51.25 27.48C51.86 27.82 52.48 28.16 53.09 28.51ZM236.42 28.5C236.42 50.57 236.42 72.64 236.42 94.72C234.22 92.33 235.5 84.7 235.5 81.25C235.5 68.58 235.5 55.92 235.5 43.25C235.5 40.32 234.68 30.03 236.42 28.5ZM143.59 58C145.32 59.55 144.5 63.88 144.5 66.25C144.5 72.11 145.87 87.25 144 91.97C143.86 80.64 143.73 69.32 143.59 58ZM272.59 59C274.38 60.56 273.56 64.85 273.56 67.25C273.56 74.08 273.56 80.92 273.56 87.75C273.56 90.17 274.24 93.66 272.49 95.09C272.53 83.06 272.56 71.03 272.59 59ZM270.9 62.96C272.35 64.8 271.56 69.27 271.56 71.75C271.56 79.52 271.81 87.33 271.51 95.09C269.71 93.61 270.44 89.74 270.44 87.25C270.44 81.32 269.14 67.91 270.9 62.96ZM169.09 63.96C170.71 68.85 169.5 81 169.5 86.75C169.5 89.25 170.17 92.99 168.58 94.72C168.17 87.27 168.5 79.71 168.5 72.25C168.5 69.89 167.77 65.72 169.09 63.96ZM11.41 66C11.41 69.5 11.41 73 11.41 76.5C11.11 76.25 10.81 76 10.51 75.75C10.5 72.75 10.5 69.75 10.5 66.75C10.8 66.5 11.11 66.25 11.41 66ZM223 68.06C224.15 69.79 224.12 77.36 222.92 79.03C222.94 75.37 222.97 71.72 223 68.06ZM51.08 84.96C51.22 85.05 51.36 85.15 51.5 85.25C51.5 88.53 51.5 91.81 51.51 95.09C51.16 94.98 50.82 94.86 50.48 94.75C50.68 91.49 50.88 88.22 51.08 84.96Z" fill="currentColor" fill-rule="evenodd" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/>
+<path d="M382.11 20.55C386.14 22.22 387.61 27.25 385.87 31.17C385.42 32.19 384.48 32.93 384.04 33.98C383.45 33.87 382.85 33.75 382.25 33.64C380.03 35.43 374.61 34.95 373.46 32.08C375.33 30.81 377.2 29.53 379.07 28.25C379.88 25.77 380.69 23.3 381.5 20.82C381.7 20.73 381.91 20.64 382.11 20.55Z" fill="#5f88ad" fill-rule="evenodd" stroke="#5f88ad" stroke-width="0.25" stroke-linejoin="round"/>
+<path d="M334 11.07C337.33 11.07 340.67 11.07 344 11.07C340.67 11.07 337.33 11.07 334 11.07ZM381.5 20.82C380.69 23.3 379.88 25.77 379.07 28.25C377.2 29.53 375.33 30.81 373.46 32.08C373.22 32.37 372.99 32.66 372.75 32.94C372.53 32.88 372.32 32.81 372.1 32.75C372.03 32.5 371.95 32.25 371.88 32C370.79 28.16 371.09 26.06 372.44 22.38C375.43 21 378.13 19.01 381.5 20.82Z" fill="#af8561" fill-rule="evenodd" stroke="#af8561" stroke-width="0.25" stroke-linejoin="round"/>
+</svg></a>
   <ul><li><a href="#work">Work</a></li><li><a href="#services">Services</a></li><li><a href="#studio">Studio</a></li></ul>
   <div class="navr"><a class="pill solid" href="#contact">Start a project</a><button class="burger" id="mb" aria-label="Open menu" aria-expanded="false"><i></i></button></div>
 </nav>
@@ -302,7 +309,7 @@ input:focus,textarea:focus{outline:none;border-bottom-width:3px;padding-bottom:8
   </div>
 </section>
 
-<section id="contact" data-bg="#F8F3F2" data-tone="red">
+<section id="contact" data-bg="#F8F3F2" data-tone="dark">
   <div class="panel" id="panel">
     <div class="wrap">
       <h2>Let's go all the way round.</h2>
@@ -434,6 +441,7 @@ function openMenu(o){const m=$('#menu');$('#mb').setAttribute('aria-expanded',o)
   if(o){m.style.display='block';lenis&&lenis.stop();gsap.fromTo(m,{clipPath:`circle(0px ${at})`},{clipPath:`circle(${Math.hypot(innerWidth,innerHeight)}px ${at})`,duration:.9,ease:'power3.inOut'});gsap.fromTo('#menu .ml span',{yPercent:110},{yPercent:0,duration:.8,stagger:.06,delay:.3,ease:'power3.out'});gsap.fromTo('#menu .mc a',{x:40,opacity:0},{x:0,opacity:1,duration:.6,stagger:.08,delay:.45})}
   else{lenis&&lenis.start();gsap.to(m,{clipPath:`circle(0px ${at})`,duration:.7,ease:'power3.inOut',onComplete:()=>m.style.display='none'})}}
 $('#mb').onclick=()=>openMenu(true);$('#mx').onclick=()=>openMenu(false);
+const onSc=()=>document.body.classList.toggle('scrolled',scrollY>40);addEventListener('scroll',onSc,{passive:true});onSc();
 addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#menu').style.display==='block')openMenu(false)});
 $$('#menu a').forEach(a=>a.addEventListener('click',()=>openMenu(false)));
 
@@ -503,7 +511,7 @@ function start(){
   /* background morph per chapter + nav tone */
   $$('main>section').forEach(s=>ScrollTrigger.create({trigger:s,start:'top 55%',end:'bottom 55%',onToggle:x=>{if(!x.isActive)return;
     const tone=s.dataset.tone;gsap.to(document.body,{backgroundColor:s.dataset.bg,duration:RM?0:.7,ease:'power2.out'});
-    document.body.classList.toggle('light',tone==='light');document.body.classList.toggle('redzone',tone==='red')}}));
+    document.body.classList.toggle('light',tone==='light')}}));
   ScrollTrigger.create({trigger:'#contact',start:'top 30%',onEnter:()=>document.body.classList.remove('light'),onLeaveBack:()=>document.body.classList.add('light')});
 
   $$('.stats b').forEach(b=>ScrollTrigger.create({trigger:b,start:'top 85%',once:true,onEnter:()=>count(b)}));

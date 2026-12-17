@@ -1,18 +1,16 @@
 /* Daairah component styles. Load after tokens.css. Every value comes from a token. */
-@import url("https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=Hanken+Grotesk:wght@400;500;600&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&display=swap");
 
 .ds-root{font:400 17px/1.55 var(--font-text);color:var(--ink);background:var(--surface);-webkit-font-smoothing:antialiased}
 .ds-root *{box-sizing:border-box}
-.ds-serif{font-family:var(--font-display);font-weight:400;letter-spacing:-.01em}
+.ds-serif{font-family:var(--font-display);font-weight:500;letter-spacing:-.035em}
 .ds-ch-white{background:var(--chapter-white);color:#141010}
 .ds-ch-ox{background:var(--chapter-oxblood);color:#F4EDEB}
 .ds-ch-night{background:var(--chapter-night);color:#F4EDEB}
-.ds-ch-red{background:var(--chapter-red);color:var(--on-red)}
 
 /* buttons: every button is a pill or a circle */
 .ds-btn{display:inline-flex;align-items:center;gap:var(--space-2);min-height:44px;padding:10px 20px;border-radius:var(--radius-pill);border:1px solid transparent;font:500 15px/1.35 var(--font-text);cursor:pointer;text-decoration:none;transition:background-color .25s cubic-bezier(.2,.8,.2,1),color .25s,border-color .25s,transform .3s cubic-bezier(.2,.8,.2,1)}
 .ds-btn:focus-visible,.ds-pill:focus-visible,.ds-chip:focus-visible,.ds-round:focus-visible{outline:2px solid var(--daairah-red);outline-offset:3px}
-.ds-ch-red .ds-btn:focus-visible,.ds-ch-red .ds-chip:focus-visible{outline-color:var(--on-red)}
 .ds-btn-red{background:var(--daairah-red);color:var(--on-red)}
 .ds-btn-red:hover{background:var(--red-deep)}
 .ds-btn-ink{background:#141010;color:#FFFFFF;padding:18px 36px;font-size:17px;font-weight:600}
@@ -33,8 +31,8 @@
 .ds-pill[aria-pressed=true]{background:var(--daairah-red);border-color:var(--daairah-red);color:var(--on-red)}
 
 /* chips: multi-select on the red chapter */
-.ds-chip{min-height:44px;padding:10px 18px;border-radius:var(--radius-pill);border:1px solid var(--on-red);background:none;color:var(--on-red);font:500 15px var(--font-text);cursor:pointer;transition:background-color .25s,color .25s}
-.ds-chip[aria-pressed=true]{background:var(--on-red);color:var(--daairah-red)}
+.ds-chip{min-height:44px;padding:10px 18px;border-radius:var(--radius-pill);border:1px solid #7D706C;background:none;color:#F4EDEB;font:500 15px var(--font-text);cursor:pointer;transition:background-color .25s,color .25s}
+.ds-chip:hover{border-color:#F4EDEB}.ds-chip[aria-pressed=true]{background:var(--daairah-red);border-color:var(--daairah-red);color:var(--on-red)}
 
 /* tags: on imagery */
 .ds-tag{display:inline-block;font:500 13px/1.3 var(--font-text);padding:5px 11px;border-radius:var(--radius-pill);background:rgba(20,16,16,.72);color:#FFFFFF}
@@ -70,11 +68,11 @@
 .ds-svc ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:var(--space-2)}
 .ds-svc li{font:500 14px var(--font-text);padding:7px 13px;border:1px solid #7D706C;border-radius:var(--radius-pill)}
 
-/* fields: underline only, on the red chapter */
+/* fields: underline only, on the night contact chapter */
 .ds-field label{display:block;font:500 15px var(--font-text);margin-bottom:10px}
-.ds-field input,.ds-field textarea{width:100%;background:none;border:0;border-bottom:1.5px solid var(--on-red);color:var(--on-red);font:400 16px var(--font-text);padding:10px 0;border-radius:0}
-.ds-field input:focus,.ds-field textarea:focus{outline:none;border-bottom-width:3px;padding-bottom:8.5px}
-.ds-field .err{margin:8px 0 0;font:500 14px var(--font-text)}
+.ds-field input,.ds-field textarea{width:100%;background:none;border:0;border-bottom:1.5px solid #7D706C;color:#F4EDEB;font:400 16px var(--font-text);padding:10px 0;border-radius:0}
+.ds-field input:focus,.ds-field textarea:focus{outline:none;border-bottom:3px solid var(--daairah-red);padding-bottom:8.5px}
+.ds-field .err{margin:8px 0 0;font:500 14px var(--font-text);color:#F07A74}
 .ds-field.invalid input{border-bottom-style:dashed}
 
 /* ring: the circle motif */

@@ -9,6 +9,7 @@ The daairah.com website: a redesign built with Astro, GSAP, ScrollTrigger and Le
 | `docs/PRODUCT.md` | The brief: audience, purpose, personality and what to avoid |
 | `docs/PLAN.md` | The redesign plan: decisions, the "Full Circle in Motion" direction, sitemap, tech stack and phases |
 | `docs/REFERENCE-STUDY.md` | What we took from Buzz Interactive (motion) and Collins (content presentation) |
+| `docs/SITEMAP.md` | Pages, URLs, templates and 301 redirects, modelled on Buzz Interactive's structure |
 | `DESIGN.md` | The design system in one file: tokens and rules |
 | `design-system/` | The full design system: `README.md` (brand book), `tokens.json`, and a guide plus live preview for each component (`components/`) |
 | `src/styles/tokens.css` | CSS custom properties generated from `design-system/tokens.json`, for the Astro build |

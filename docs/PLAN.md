@@ -59,19 +59,10 @@ The idea in one line: **Buzz's motion engine, Collins' editorial structure, Daai
 - A **coded motion prototype of the homepage**, using real Daairah work, so motion can be judged in a browser.
 - A static canvas can't show this.
 
-## 4. Proposed sitemap
+## 4. Sitemap
 
-| Page | URL | Purpose | Replaces |
-|---|---|---|---|
-| Home | `/` | Statement, reel, 4–6 featured projects, outcomes, client logos, team teaser, contact | `/` |
-| Work index | `/work/` | Every project, captioned and filterable by discipline and sector | `/profolio/` |
-| Case study | `/work/[client]/` | Brief → Idea → Make → Launch → Result | `/zephyr/`, `/corio/`, `/gun-smoke/` |
-| Services | `/services/` | 4 outcomes, each linked to proof projects | `/services/` |
-| Studio | `/studio/` | Story of the name, team with photos, process, three offices | `/about/` |
-| Contact | `/contact/` | Short brief form plus WhatsApp per office | `/contact/` |
-| Privacy | `/privacy-policy/` | Legal | same |
+Revised to follow buzzinteractive.co's structure: About, Work with filter tabs, case study pages, a Services hub with six service pages and a mega menu, optional Insights and Careers, Contact, and legal pages. The full table, templates and 301 redirects are in [SITEMAP.md](SITEMAP.md).
 
-- **301 redirects** for every old URL (`/profolio/` → `/work/`, `/about/` → `/studio/`, `/case-studies/` → `/work/`, and the case-study slugs) to keep SEO.
 - The Contact form becomes a short **brief**: name, company, what you need (chips), market, budget range (optional), message. That qualifies leads without published pricing.
 
 ## 5. Content plan
