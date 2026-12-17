@@ -1,0 +1,10 @@
+---
+import { quotes } from '../data/site';
+---
+<div class="qhead rv">
+  <div class="bars" aria-hidden="true">{quotes.map((_, i) => <i class={i ? '' : 'on'}></i>)}</div>
+  <div class="arrows"><button class="round" data-qp aria-label="Previous quote">←</button><button class="round" data-qn aria-label="Next quote">→</button></div>
+</div>
+<div class="qs" data-qs data-cur="Drag" tabindex="0" aria-label="Client quotes" role="region">
+  {quotes.map((q) => <figure class="q"><blockquote>“{q.text}”</blockquote><figcaption><b>{q.by}</b>{q.role}</figcaption></figure>)}
+</div>

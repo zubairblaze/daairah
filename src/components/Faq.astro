@@ -1,0 +1,12 @@
+---
+import { site } from '../data/site';
+const faqs = [
+  { q: 'Do you publish prices?', a: 'No. Every brief is different, so we scope each project and send a proposal once we understand what you need. Tell us about it through the form, email or WhatsApp.' },
+  { q: 'Where are you based?', a: `Our main office is in Dubai (${site.address}), with teams in Pakistan and the US. We work with clients across the Middle East and beyond.` },
+  { q: 'Can you take on just one part of the work?', a: 'Yes. Plenty of clients start with one service, like a campaign or a social calendar, and add more once they see how we work.' },
+  { q: 'How do we start?', a: 'Send us a short brief: what you need, by when, and anything you already have. We come back with questions, then a plan.' },
+];
+---
+<div class="faq">
+  {faqs.map((f) => <details class="rv"><summary>{f.q}<i aria-hidden="true">+</i></summary><p>{f.a}</p></details>)}
+</div>

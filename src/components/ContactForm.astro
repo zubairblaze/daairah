@@ -1,0 +1,20 @@
+---
+import { site, needs } from '../data/site';
+import WhatsAppIcon from './WhatsAppIcon.astro';
+const { id = 'cf' } = Astro.props;
+---
+<form class="cform" id={id} novalidate data-email={site.email} data-wa={site.whatsapp.wa}>
+  <fieldset><legend>What do you need?</legend>
+    <div class="chips">{needs.map((n) => <button type="button" aria-pressed="false">{n}</button>)}</div>
+  </fieldset>
+  <div><label for={`${id}-n`}>Your name</label><input id={`${id}-n`} name="name" autocomplete="name" required /></div>
+  <div><label for={`${id}-c`}>Company <span class="note">(optional)</span></label><input id={`${id}-c`} name="company" autocomplete="organization" /></div>
+  <div><label for={`${id}-e`}>Email</label><input id={`${id}-e`} name="email" type="email" autocomplete="email" required /></div>
+  <div><label for={`${id}-p`}>Phone <span class="note">(optional)</span></label><input id={`${id}-p`} name="phone" type="tel" autocomplete="tel" /></div>
+  <div class="full"><label for={`${id}-m`}>Tell us about it</label><textarea id={`${id}-m`} name="message" rows="3"></textarea></div>
+  <div class="send">
+    <button class="pill solid big" type="submit" value="email">Send by email</button>
+    <button class="pill ghost big wa" type="submit" value="whatsapp"><WhatsAppIcon />Send on WhatsApp</button>
+    <p class="st" role="status" aria-live="polite"></p>
+  </div>
+</form>

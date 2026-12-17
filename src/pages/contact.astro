@@ -1,0 +1,25 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import ContactForm from '../components/ContactForm.astro';
+import WhatsAppIcon from '../components/WhatsAppIcon.astro';
+import { site } from '../data/site';
+---
+<Base title="Contact" tone="dark" form={false} description="Start a project with Daairah. Email info@daairah.com, WhatsApp +971 50 903 1129, or visit us on Sheikh Zayed Road, Dubai.">
+  <section class="tone-dark" data-bg="#0E0B0A" data-tone="dark" style="--sbg:#0E0B0A;color:var(--cream)">
+    <PageHead title="Let’s go all the way round." lead="Tell us what you need. Your enquiry opens as an email to the studio or a WhatsApp chat, whichever you prefer." />
+    <div class="wrap">
+      <div class="quick rv">
+        <a class="pill solid big" href={`mailto:${site.email}`}>{site.email}</a>
+        <a class="pill ghost big wa" href={`https://wa.me/${site.whatsapp.wa}`} rel="noopener"><WhatsAppIcon />WhatsApp {site.whatsapp.phone}</a>
+      </div>
+      <ContactForm id="cp" />
+    </div>
+  </section>
+</Base>
+<style is:global>
+  .quick{display:flex;flex-wrap:wrap;gap:12px}
+  .quick .pill.ghost{border-color:var(--line-d)}.quick .pill.ghost:hover{border-color:var(--cream)}
+  .quick svg{width:18px;height:18px}
+  body.dark{background:var(--night)}
+</style>

@@ -1,0 +1,27 @@
+---
+import { getCollection } from 'astro:content';
+import { site } from '../data/site';
+import ContactForm from './ContactForm.astro';
+interface Props { form?: boolean; title?: string }
+const { form = true, title = 'Let’s go all the way round.' } = Astro.props;
+const services = (await getCollection('services')).sort((a, b) => a.data.order - b.data.order);
+const year = new Date().getFullYear();
+---
+<section class="contact" id="contact" data-bg="" data-tone="dark" aria-labelledby="contact-h">
+  <div class="panel" id="panel">
+    <div class="wrap">
+      {form ? <h2 id="contact-h" class="rv">{title}</h2> : <h2 id="contact-h" class="sr">Contact details</h2>}
+      {form && <ContactForm id="cf" />}
+      <div class="foot" style={form ? undefined : 'margin-top:0'}>
+        <div class="big">{site.address}</div>
+        {site.offices.map((o) => <div><b>{o.label}</b><a href={`tel:${o.tel}`}>{o.phone}</a></div>)}
+      </div>
+      <div class="flinks">
+        <div><b>Studio</b><ul><li><a href="/about/">About</a></li><li><a href="/work/">Work</a></li><li><a href="/services/">Services</a></li><li><a href="/contact/">Contact</a></li></ul></div>
+        <div style="grid-column:span 2"><b>Services</b><ul style="grid-template-columns:repeat(2,minmax(0,1fr));column-gap:var(--g)">{services.map((s) => <li><a href={`/services/${s.id}/`}>{s.data.title}</a></li>)}</ul></div>
+        <div><b>Talk to us</b><ul><li><a href={`mailto:${site.email}`}>{site.email}</a></li><li><a href={`https://wa.me/${site.whatsapp.wa}`} rel="noopener">WhatsApp {site.whatsapp.phone}</a></li>{site.social.map((s) => <li><a href={s.href} rel="noopener">{s.label}</a></li>)}</ul></div>
+      </div>
+      <div class="base"><span>© {year} Daairah</span><a href="/privacy-policy/">Privacy policy</a><a href="#top" data-top>Back to the top ↑</a></div>
+    </div>
+  </div>
+</section>

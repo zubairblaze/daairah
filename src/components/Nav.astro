@@ -1,0 +1,37 @@
+---
+import { getCollection } from 'astro:content';
+import { Image } from 'astro:assets';
+import Logo from './Logo.astro';
+import { site } from '../data/site';
+const services = (await getCollection('services')).sort((a, b) => a.data.order - b.data.order);
+const path = Astro.url.pathname;
+const current = (href: string) => (href === '/' ? path === '/' : path.startsWith(href) ? 'page' : undefined);
+---
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav">
+  <a href="/" aria-label="Daairah home"><Logo /></a>
+  <ul>
+    {site.nav.map((n) => n.mega ? (
+      <li class="has-mega">
+        <a href={n.href} aria-current={current(n.href)} aria-haspopup="true">{n.label}<svg class="chev" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 3.5l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
+        <div class="mega">
+          <div class="box">
+            {services.map((s) => (
+              <a href={`/services/${s.id}/`}>
+                <Image src={s.data.image} alt="" width={128} height={128} />
+                <span><b>{s.data.title}</b><span>{s.data.short}</span></span>
+              </a>
+            ))}
+            <a class="all" href="/services/"><span>All services</span><span aria-hidden="true">→</span></a>
+          </div>
+        </div>
+      </li>
+    ) : (
+      <li><a href={n.href} aria-current={current(n.href)}>{n.label}</a></li>
+    ))}
+  </ul>
+  <div class="navr">
+    <a class="pill solid" href="/contact/">Start a project</a>
+    <button class="burger" id="mb" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><i></i></button>
+  </div>
+</header>

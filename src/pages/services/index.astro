@@ -1,0 +1,33 @@
+---
+import { getCollection } from 'astro:content';
+import { Image } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import Process from '../../components/Process.astro';
+import Faq from '../../components/Faq.astro';
+const services = (await getCollection('services')).sort((a, b) => a.data.order - b.data.order);
+---
+<Base title="Services" description="Digital marketing, advertising and branding, 2D and 3D animation, performance marketing, website design and development, and social media marketing from Daairah.">
+  <section data-bg="#F8F3F2" data-tone="light" style="--sbg:#F8F3F2">
+    <PageHead title="Everything your brand says, under one roof." lead="Six services, one team. Each one pulls in the others when the work needs it, so nothing gets lost between agencies." />
+    <div class="wrap rows" style="padding-bottom:var(--chapter-pad)">
+      {services.map((s) => (
+        <article class="row">
+          <a class="rim rv" href={`/services/${s.id}/`} data-cur="Explore" tabindex="-1" aria-hidden="true"><Image src={s.data.image} alt="" widths={[600, 1000]} sizes="(max-width:800px) 92vw, 46vw" /></a>
+          <div class="rv">
+            <h2>{s.data.title}</h2>
+            <p>{s.data.lead}</p>
+            <ul class="chiprow">{s.data.chips.map((c) => <li>{c}</li>)}</ul>
+            <a class="pill solid" href={`/services/${s.id}/`}>Explore {s.data.title} <span class="ar" aria-hidden="true">→</span></a>
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+  <section class="section" data-bg="#F8F3F2" data-tone="light" style="--sbg:#F8F3F2;padding-top:0">
+    <div class="wrap"><div class="shead"><h2 class="rv">How we work.</h2><p class="rv">Four steps, the same for a single key visual or a full launch.</p></div><Process /></div>
+  </section>
+  <section class="section" data-bg="#F8F3F2" data-tone="light" style="--sbg:#F8F3F2;padding-top:0">
+    <div class="wrap"><div class="shead"><h2 class="rv">Questions we hear.</h2></div><Faq /></div>
+  </section>
+</Base>
