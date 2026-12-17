@@ -44,7 +44,7 @@ const reel = [
     <Marquee />
   </section>
 
-  <section id="work" class="section tone-dark" data-bg="#22100E" data-tone="dark" style="--sbg:#22100E;color:var(--cream)">
+  <section id="work" class="section tone-dark" data-bg="#1A1A1A" data-tone="dark" style="--sbg:#1A1A1A">
     <div class="wrap">
       <div class="shead"><h2 class="rv">Work that went all the way round.</h2></div>
       <WorkBrowser limit={12} />
@@ -52,7 +52,7 @@ const reel = [
     </div>
   </section>
 
-  <section id="services" class="tone-dark" data-bg="#0E0B0A" data-tone="dark" style="--sbg:#0E0B0A;color:var(--cream)">
+  <section id="services" class="tone-dark" data-bg="#0F0F0F" data-tone="dark" style="--sbg:#0F0F0F">
     <div class="hz">
       <div class="track" id="track">
         <div class="intro">
@@ -112,7 +112,7 @@ const reel = [
   .intro h2{font-size:clamp(40px,5vw,76px)}
   .intro p{margin:0;max-width:32ch;color:var(--muted-d)}
   .prog{width:84px;height:84px}.prog circle{fill:none;stroke-width:2}
-  @media(max-width:800px){.hz{height:auto;padding:80px 0}.track{overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px}.track>*{scroll-snap-align:start}.svc{grid-template-columns:1fr;grid-template-rows:auto auto;height:auto;width:84vw}.svc .im{aspect-ratio:4/3}.svc img{transform:none}.prog{display:none}.intro{width:72vw}}
+  @media(max-width:800px){.hz{padding-top:64px}.track{align-items:center}.svc{grid-template-columns:1fr;grid-template-rows:auto 1fr;height:auto;max-height:calc(100svh - 96px);width:84vw}.svc .im{aspect-ratio:4/3}.svc .tx{padding:4px 6px 6px}.svc h3{font-size:30px}.svc .tx>div>p{font-size:16px;margin-top:10px}.prog{width:56px;height:56px}.intro{width:78vw;gap:20px}}
 </style>
 
 <script>

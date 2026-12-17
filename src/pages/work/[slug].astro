@@ -15,7 +15,7 @@ const meta = [['Client', d.client], ['Services', d.services.join(', ')], ['Indus
   <section data-bg="#F8F3F2" data-tone="light" style="--sbg:#F8F3F2">
     <PageHead title={d.title} crumbs={[{ label: 'Work', href: '/work/' }, { label: 'Case study', href: Astro.url.pathname }]} lead={d.summary} />
     <div class="wrap">
-      <div class="cs-hero rv" style={`--bg:${d.bg}`} data-cur="Scroll"><Image src={d.cover} alt={d.coverAlt} widths={[800, 1400, 2000]} sizes="(max-width:1440px) 94vw, 1344px" loading="eager" /></div>
+      <div class:list={["cs-hero rv", { tall: d.cover.height > d.cover.width }]} style={`--bg:${d.bg}`} data-cur="Scroll"><Image src={d.cover} alt={d.coverAlt} widths={[800, 1400, 2000]} sizes="(max-width:1440px) 94vw, 1344px" loading="eager" /></div>
       <div class="meta">
         <dl class="rv">{meta.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
         <div>
@@ -27,7 +27,7 @@ const meta = [['Client', d.client], ['Services', d.services.join(', ')], ['Indus
   </section>
 
   {d.gallery.length > 0 && (
-    <section class="section tone-dark" data-bg="#0E0B0A" data-tone="dark" style="--sbg:#0E0B0A;color:var(--cream)">
+    <section class="section tone-dark" data-bg="#0F0F0F" data-tone="dark" style="--sbg:#0F0F0F">
       <div class="wrap">
         <div class="shead"><h2 class="rv">Key visuals.</h2></div>
         <div class="gal">
