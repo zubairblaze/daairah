@@ -1,0 +1,21 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base title="Page not found" form={false} description="This page went round the bend.">
+  <section data-bg="#F8F3F2" data-tone="light" class="nf" style="--sbg:#F8F3F2">
+    <div class="wrap">
+      <svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="96" fill="none" stroke="#D2251F" stroke-width="2" stroke-dasharray="520 83" stroke-linecap="round"/></svg>
+      <h1>This page went round the bend.</h1>
+      <p>The link may be old, or the page has moved in the redesign.</p>
+      <p class="acts"><a class="pill solid big" href="/">Back home</a><a class="pill ghost big" href="/work/">See the work</a></p>
+    </div>
+  </section>
+</Base>
+<style is:global>
+  .nf{min-height:100svh;display:grid;place-items:center;text-align:center;padding:140px 0 80px}
+  .nf svg{width:120px;margin:0 auto 32px;animation:spin 6s linear infinite}
+  .nf h1{font-size:clamp(40px,6vw,80px);max-width:14ch;margin:0 auto}
+  .nf p{color:var(--muted)}
+  .nf .acts{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:32px}
+  @keyframes spin{to{transform:rotate(360deg)}}
+</style>

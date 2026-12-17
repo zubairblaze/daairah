@@ -1,0 +1,55 @@
+---
+import '@fontsource-variable/onest';
+import '../styles/tokens.css';
+import '../styles/global.css';
+import Nav from '../components/Nav.astro';
+import Menu from '../components/Menu.astro';
+import Footer from '../components/Footer.astro';
+import { site } from '../data/site';
+interface Props { title: string; description: string; tone?: 'light' | 'dark'; image?: string; form?: boolean; formTitle?: string }
+const { title, description, tone = 'light', image = '/og.jpg', form = true, formTitle } = Astro.props;
+const fullTitle = title === site.name ? `${site.name}: creative communication, full circle` : `${title} · ${site.name}`;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const ld = {
+  '@context': 'https://schema.org', '@type': 'Organization', name: site.name, url: 'https://daairah.com',
+  logo: 'https://daairah.com/favicon.svg', email: site.email,
+  address: { '@type': 'PostalAddress', streetAddress: 'Office 16, 1st Floor, Leaders Building, Sheikh Zayed Road', addressLocality: 'Dubai', addressCountry: 'AE' },
+  contactPoint: site.offices.map((o) => ({ '@type': 'ContactPoint', telephone: o.phone, contactType: 'sales', areaServed: o.label })),
+  sameAs: site.social.map((s) => s.href),
+};
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{fullTitle}</title>
+  <meta name="description" content={description} />
+  <link rel="canonical" href={canonical} />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <meta name="theme-color" content={tone === 'dark' ? '#0E0B0A' : '#F8F3F2'} />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content={site.name} />
+  <meta property="og:title" content={fullTitle} />
+  <meta property="og:description" content={description} />
+  <meta property="og:url" content={canonical} />
+  <meta property="og:image" content={new URL(image, Astro.site)} />
+  <meta name="twitter:card" content="summary_large_image" />
+  <script is:inline>document.documentElement.classList.add('js');try{if(sessionStorage.getItem('dseen'))document.documentElement.classList.add('seen')}catch(e){}</script>
+  <script type="application/ld+json" set:html={JSON.stringify(ld)} />
+</head>
+<body class={tone === 'light' ? 'light' : 'dark'} id="top">
+  <Nav />
+  <Menu />
+  <div id="cur" aria-hidden="true"><span id="curl">View</span></div>
+  <slot name="before" />
+  <main id="main">
+    <slot />
+  </main>
+  <Footer form={form} title={formTitle} />
+  <script>
+    import { initCore } from '../scripts/core';
+    initCore();
+  </script>
+</body>
+</html>

@@ -1,0 +1,19 @@
+# 301s from the old WordPress site (Netlify and Cloudflare Pages read this file).
+/profolio  /work/  301
+/profolio/  /work/  301
+/case-studies  /work/  301
+/case-studies/  /work/  301
+/category/case-studies  /work/  301
+/category/case-studies/  /work/  301
+/zephyr  /work/zephyr/  301
+/zephyr/  /work/zephyr/  301
+/corio  /work/corio/  301
+/corio/  /work/corio/  301
+/gun-smoke  /work/gun-smoke/  301
+/gun-smoke/  /work/gun-smoke/  301
+/profile  /about/  301
+/profile/  /about/  301
+/company-profile  /about/  301
+/company-profile/  /about/  301
+/daairah-info-form  /contact/  301
+/daairah-info-form/  /contact/  301

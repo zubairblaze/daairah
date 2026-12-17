@@ -1,0 +1,73 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import Marquee from '../components/Marquee.astro';
+import Stats from '../components/Stats.astro';
+import Quotes from '../components/Quotes.astro';
+import WorkBrowser from '../components/WorkBrowser.astro';
+import Process from '../components/Process.astro';
+import { team, site } from '../data/site';
+---
+<Base title="About" description="Daairah is a creative boutique agency with 15 years in visual communication, advertising, packaging, digital and social media, photography and websites. Offices in Dubai, Pakistan and the US.">
+  <section data-bg="#F8F3F2" data-tone="light" style="--sbg:#F8F3F2">
+    <PageHead title="We go the whole circle with you." lead="Daairah is a creative boutique agency that looks after a brand’s entire communication, from the first brief to the launch and what comes after." />
+    <div class="wrap">
+      <p class="say" id="say" style="max-width:26ch">Daairah means circle. For 15 years we have worked across visual communication, marketing, advertising, print and packaging, digital and social media, photography and websites.</p>
+      <Stats />
+      <p class="note" style="margin-top:20px">Figures as published on the current site. To be confirmed before launch.</p>
+    </div>
+  </section>
+
+  <section class="section" data-bg="#F8F3F2" data-tone="light" style="--sbg:#F8F3F2;padding-bottom:clamp(60px,8vw,120px)">
+    <div class="wrap shead"><h2 class="rv">Brands you might know.</h2><p class="rv">We work with brands big and small, across food, fashion, retail, automotive, finance and development.</p></div>
+    <Marquee />
+  </section>
+
+  <section class="section tone-dark" data-bg="#22100E" data-tone="dark" style="--sbg:#22100E;color:var(--cream)">
+    <div class="wrap">
+      <div class="shead"><h2 class="rv">A little of the work.</h2><a class="pill ghost rv" href="/work/">All work <span class="ar" aria-hidden="true">→</span></a></div>
+      <WorkBrowser limit={6} filters={false} />
+    </div>
+  </section>
+
+  <section class="section" data-bg="#F8F3F2" data-tone="light" style="--sbg:#F8F3F2">
+    <div class="wrap">
+      <div class="shead"><h2 class="rv">How we work.</h2><p class="rv">Our workflow is simple, and it keeps everyone on the same page.</p></div>
+      <Process />
+    </div>
+  </section>
+
+  <section class="section" data-bg="#F8F3F2" data-tone="light" style="--sbg:#F8F3F2;padding-top:0">
+    <div class="wrap">
+      <div class="shead"><h2 class="rv">The team.</h2><p class="rv">People who know your brief and still pick up the phone at the launch.</p></div>
+      <div class="team">{team.map((t) => <div class="rv"><b>{t.name}</b><span>{t.role}</span></div>)}</div>
+    </div>
+  </section>
+
+  <section class="section" data-bg="#F8F3F2" data-tone="light" style="--sbg:#F8F3F2;padding-top:0">
+    <div class="wrap">
+      <div class="shead"><h2 class="rv">Three offices, one team.</h2></div>
+      <div class="offices">
+        <div class="rv"><h3>Dubai</h3><p>{site.address}<br /><a href="tel:+971509031129">+971 50 903 1129</a></p></div>
+        <div class="rv"><h3>Pakistan</h3><p><a href="tel:+923328854445">+92 332 885 4445</a></p></div>
+        <div class="rv"><h3>USA</h3><p><a href="tel:+12029911898">+1 202 9911 898</a></p></div>
+      </div>
+    </div>
+  </section>
+
+  <section data-bg="#F8F3F2" data-tone="light" style="--sbg:#F8F3F2;padding-bottom:clamp(110px,14vw,180px)">
+    <div class="wrap"><Quotes /></div>
+  </section>
+
+  <section data-bg="#F8F3F2" data-tone="light" style="--sbg:#F8F3F2;padding-bottom:clamp(80px,10vw,140px)">
+    <p class="bigtype rv" aria-label="Full circle.">Full circle<i>.</i></p>
+  </section>
+</Base>
+<script>
+  import { gsap, $, RM } from '../scripts/core';
+  const say = $('#say');
+  if (say) {
+    say.innerHTML = say.textContent!.split(' ').map((w) => `<span class="w">${w}</span>`).join(' ');
+    if (!RM) gsap.to('#say .w', { opacity: 1, stagger: 0.05, ease: 'none', scrollTrigger: { trigger: '#say', start: 'top 85%', end: 'bottom 50%', scrub: true } });
+  }
+</script>

@@ -1,0 +1,10 @@
+---
+import { clients } from '../data/site';
+const half = Math.ceil(clients.length / 2);
+const rows = [clients.slice(0, half), clients.slice(half)];
+---
+<div aria-label={`Clients include ${clients.join(', ')}`} role="img">
+  {rows.map((r, i) => (
+    <div class:list={['mq', { rev: i === 1 }]} aria-hidden="true"><div class="tr">{[...r, ...r].map((n) => <span>{n}</span>)}</div></div>
+  ))}
+</div>

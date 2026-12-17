@@ -1,0 +1,122 @@
+---
+import { getCollection } from 'astro:content';
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Logo from '../components/Logo.astro';
+import WorkBrowser from '../components/WorkBrowser.astro';
+import Marquee from '../components/Marquee.astro';
+import Stats from '../components/Stats.astro';
+import Quotes from '../components/Quotes.astro';
+import porsche from '../assets/work/porsche.webp';
+import burger from '../assets/work/burger.webp';
+import corio from '../assets/work/corio-golf.webp';
+import gardenia from '../assets/work/gardenia.webp';
+import fiery from '../assets/work/fiery.webp';
+import zephyr from '../assets/work/zephyr-1.webp';
+const services = (await getCollection('services')).sort((a, b) => a.data.order - b.data.order);
+const reel = [
+  [zephyr, 'Zephyr Winter Essentials key visual'], [porsche, 'Porsche 911 key visual for Torque Motorsports'], [burger, 'Burger key visual'],
+  [corio, 'Corio shoes on a golf green'], [gardenia, 'Gardenia packaging'], [fiery, 'Fiery Chicken packaging'],
+] as const;
+---
+<Base title="Daairah" description="Daairah is a creative communications agency in Dubai, Pakistan and the US: branding, advertising, social media, performance marketing, animation and websites, from the brief to the launch.">
+  <div id="load" slot="before" aria-hidden="true">
+    <svg class="ringload" viewBox="0 0 200 200"><circle cx="100" cy="100" r="96" fill="none" stroke="rgba(243,236,230,.12)" stroke-width="2"/><circle id="lr" cx="100" cy="100" r="96" fill="none" stroke="#D2251F" stroke-width="2.5" stroke-linecap="round" transform="rotate(-90 100 100)" stroke-dasharray="603.2" stroke-dashoffset="603.2"/></svg>
+    <Logo class="lg" />
+    <div class="pct" id="pct">0%</div>
+  </div>
+
+  <section id="hero" data-bg="#F8F3F2" data-tone="light" style="--sbg:#F8F3F2">
+    <div class="hhead">
+      <h1><span class="line"><span>We take</span></span><span class="line"><span>brands</span></span><span class="line"><span class="rot" id="rot"><b>to the shelf.</b><b>online.</b><b>on screen.</b><b>all the way round.</b></span></span></h1>
+      <p class="line"><span>Branding, advertising, social, performance media, animation and websites, from the first idea to the launch. Dubai, Pakistan and the US.</span></p>
+    </div>
+    <div class="reel" id="reel" data-cur="Watch">
+      {reel.map(([src, alt], i) => <Image src={src} alt={alt} class={i === 0 ? 'on' : ''} widths={[800, 1400]} sizes="100vw" loading="eager" />)}
+      <a class="cap" id="cap" href="/work/"><b>Selected work</b><span>See all projects →</span></a>
+    </div>
+    <div class="ring" id="ring" aria-hidden="true"><svg viewBox="0 0 200 200"><defs><path id="rp" d="M100,100 m-88,0 a88,88 0 1,1 176,0 a88,88 0 1,1 -176,0"/></defs><circle cx="100" cy="100" r="100" fill="none" stroke="#D2251F" stroke-width="1.4"/><g id="rt"><text><textPath href="#rp">BRANDING · ADVERTISING · SOCIAL · PERFORMANCE · ANIMATION · WEB · BRANDING · ADVERTISING ·</textPath></text></g></svg></div>
+    <div class="scrollcue" aria-hidden="true">Scroll</div>
+  </section>
+
+  <section id="clients" class="section" data-bg="#F8F3F2" data-tone="light" style="--sbg:#F8F3F2;padding-bottom:clamp(60px,8vw,120px)">
+    <div class="wrap shead"><h2 class="rv">Brands that came back for another round.</h2></div>
+    <Marquee />
+  </section>
+
+  <section id="work" class="section tone-dark" data-bg="#22100E" data-tone="dark" style="--sbg:#22100E;color:var(--cream)">
+    <div class="wrap">
+      <div class="shead"><h2 class="rv">Work that went all the way round.</h2></div>
+      <WorkBrowser limit={12} />
+      <p style="margin-top:56px;text-align:center"><a class="pill ghost big" href="/work/">See all work <span class="ar" aria-hidden="true">→</span></a></p>
+    </div>
+  </section>
+
+  <section id="services" class="tone-dark" data-bg="#0E0B0A" data-tone="dark" style="--sbg:#0E0B0A;color:var(--cream)">
+    <div class="hz">
+      <div class="track" id="track">
+        <div class="intro">
+          <svg class="prog" viewBox="0 0 84 84" aria-hidden="true"><circle cx="42" cy="42" r="40" stroke="rgba(243,236,230,.15)"/><circle id="pr" cx="42" cy="42" r="40" stroke="#D2251F" stroke-dasharray="251.3" stroke-dashoffset="251.3" transform="rotate(-90 42 42)" stroke-linecap="round"/></svg>
+          <h2>Six ways we take you round.</h2>
+          <p>One team for the whole circle: strategy, design, film and media, under one roof.</p>
+          <a class="pill ghost" href="/services/">All services <span class="ar" aria-hidden="true">→</span></a>
+        </div>
+        {services.map((s) => (
+          <article class="svc">
+            <div class="im"><Image src={s.data.image} alt={s.data.imageAlt} widths={[600, 1000]} sizes="(max-width:800px) 84vw, 46vw" /></div>
+            <div class="tx">
+              <div><h3>{s.data.title}</h3><p>{s.data.short}</p></div>
+              <div class="go"><ul class="chiprow">{s.data.chips.map((c) => <li>{c}</li>)}</ul><a class="pill solid" href={`/services/${s.id}/`}>Explore <span class="ar" aria-hidden="true">→</span></a></div>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section id="studio" class="section" data-bg="#F8F3F2" data-tone="light" style="--sbg:#F8F3F2">
+    <div class="wrap">
+      <p class="say" id="say">Daairah means circle. We’re the team brands bring in at the brief and still call at the launch, with strategy, design, film and media under one roof in Dubai, Pakistan and the US.</p>
+      <Stats />
+      <p style="margin-top:48px"><a class="pill ghost" href="/about/">Meet the studio <span class="ar" aria-hidden="true">→</span></a></p>
+    </div>
+  </section>
+
+  <section id="quotes" data-bg="#F8F3F2" data-tone="light" style="--sbg:#F8F3F2;padding-bottom:clamp(110px,14vw,180px)">
+    <div class="wrap"><Quotes /></div>
+  </section>
+</Base>
+
+<style is:global>
+  #hero{position:relative;height:100vh;height:100svh;overflow:hidden}
+  .hhead{position:absolute;left:var(--g);top:0;bottom:0;display:flex;flex-direction:column;justify-content:center;width:min(60%,820px);z-index:2}
+  .hhead h1{font-size:clamp(48px,8vw,96px)}
+  .rot{position:relative;display:block;height:1.1em;overflow:hidden;color:var(--red)}
+  .rot b{position:absolute;left:0;top:0;font-weight:500;white-space:nowrap}
+  .no-rot .rot b:not(:last-child){opacity:0}
+  .hhead p{max-width:36ch;margin:28px 0 0;font-size:clamp(16px,1.3vw,19px)}
+  .reel{position:absolute;inset:0;z-index:3;overflow:hidden;background:var(--night)}
+  .reel img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .9s ease}
+  .reel img.on{opacity:1}
+  .reel .cap{position:absolute;left:var(--g);bottom:var(--g);color:#fff;font-size:15px;display:flex;gap:14px;align-items:baseline;opacity:0}
+  .reel .cap b{font:500 clamp(28px,3vw,44px)/1 var(--disp);letter-spacing:-.03em}
+  .ring{position:absolute;z-index:4;pointer-events:none}
+  .ring svg{width:100%;height:100%;overflow:visible}
+  .ring text{font:500 11px var(--sans);letter-spacing:.06em;fill:var(--ink)}
+  .scrollcue{position:absolute;left:var(--g);bottom:24px;font-size:14px;z-index:2;color:var(--muted)}
+  @media(max-width:800px){.hhead{width:auto;right:var(--g);justify-content:flex-start;padding-top:20vh}.hhead p{display:none}}
+  #services{position:relative;overflow:hidden}
+  .hz{height:100vh;height:100svh;display:flex;align-items:center}
+  .track{display:flex;gap:clamp(16px,2vw,32px);padding:0 var(--g);will-change:transform}
+  .intro{flex:none;width:min(440px,80vw);display:flex;flex-direction:column;align-items:flex-start;gap:28px}
+  .intro h2{font-size:clamp(40px,5vw,76px)}
+  .intro p{margin:0;max-width:32ch;color:var(--muted-d)}
+  .prog{width:84px;height:84px}.prog circle{fill:none;stroke-width:2}
+  @media(max-width:800px){.hz{height:auto;padding:80px 0}.track{overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px}.track>*{scroll-snap-align:start}.svc{grid-template-columns:1fr;grid-template-rows:auto auto;height:auto;width:84vw}.svc .im{aspect-ratio:4/3}.svc img{transform:none}.prog{display:none}.intro{width:72vw}}
+</style>
+
+<script>
+  import { gsap, ScrollTrigger, $, $$, RM } from '../scripts/core';
+  import { initHome } from '../scripts/home';
+  initHome({ gsap, ScrollTrigger, $, $$, RM });
+</script>
