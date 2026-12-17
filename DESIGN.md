@@ -6,15 +6,15 @@ colors:
   red-deep: "#A8190F"
   on-red: "#FFFFFF"
   chapter-white: "#F8F3F2"
-  chapter-oxblood: "#22100E"
-  chapter-night: "#0E0B0A"
-  night-panel: "#1B1615"
+  chapter-graphite: "#1A1A1A"
+  chapter-night: "#0F0F0F"
+  night-panel: "#242424"
   ink: "#141010"
   ink-inverse: "#F4EDEB"
   ink-muted: "#5E5452"
-  ink-muted-inverse: "#B3A6A1"
+  ink-muted-inverse: "#A8A8A8"
   control-border: "#8A7F7C"
-  control-border-inverse: "#7D706C"
+  control-border-inverse: "#6E6E6E"
 typography:
   display:
     fontFamily: "Onest, system-ui, sans-serif"
@@ -100,7 +100,7 @@ The browsable version, with live component previews, is the "Daairah design syst
 
 The site plays like one continuous turn, from the brief to the launch. Buzz Interactive's scroll-driven motion carries it, Collins' editorial case-study structure organises it, and Daairah's own circle ties it together.
 
-Sections are told apart by **chapter colour**, not boxes. The background moves through Studio White, Oxblood and Night as you scroll, ending on a Night contact chapter. Red never fills a surface. The work is always the biggest thing on screen, with each project framed in its client's own colour.
+Sections are told apart by **chapter colour**, not boxes. The background moves through Studio White, Graphite and Night as you scroll, ending on a Night contact chapter. Text follows the background: when a dark chapter takes over, text still on screen from a light one turns cream, and its headings turn Daairah Red. Red never fills a surface. The work is always the biggest thing on screen, with each project framed in its client's own colour.
 
 It rejects the generic Elementor agency template, corporate / consultancy polish, minimal to the point of empty, and heavy, slow 3D.
 
@@ -123,11 +123,11 @@ Three chapter grounds plus one brand red reserved for actions and highlights.
 
 ### Neutral
 - **Studio White** (#F8F3F2): the light chapters. It is an off-white held on the brand's red hue, never a cream.
-- **Oxblood** (#22100E): the Work chapter and the menu.
-- **Night** (#0E0B0A): Services, the contact chapter and footer, the loader, and behind reels. **Night Panel** (#1B1615) is used for panels on Night.
+- **Graphite** (#1A1A1A): the Work chapter and the menu.
+- **Night** (#0F0F0F): Services, the contact chapter and footer, the loader, and behind reels. **Night Panel** (#242424) is used for panels on Night.
 - **Ink** (#141010) and **Ink Inverse** (#F4EDEB): text, at 17:1 contrast.
-- **Muted Ink** (#5E5452 on light, #B3A6A1 on dark): secondary text, 6.7:1 or better.
-- **Control Border** (#8A7F7C on light, #7D706C on dark): pill and button outlines, 3.5:1 or better.
+- **Muted Ink** (#5E5452 on light, #A8A8A8 on dark): secondary text, 6.7:1 or better.
+- **Control Border** (#8A7F7C on light, #6E6E6E on dark): pill and button outlines, 3.5:1 or better.
 
 **The Red Means Act Rule.** Red is for actions and highlights. It never fills a section, footer or large panel: a full red surface reads as danger and tires the eye. Never on body headings, resting borders or small text.
 
@@ -181,7 +181,7 @@ The system is flat and uses no drop shadows. Depth comes from chapter colour and
 
 ### Navigation
 - A fixed bar: logo, Work / Services / Studio, the red "Start a project" pill and the menu button. The logo is an inline SVG whose wordmark uses currentColor, so it follows the chapter tone; the dot keeps its colours. 46px tall on desktop, 36px on mobile. After 40px of scroll the bar takes a solid ground.
-- The menu opens as a circle growing from the menu button: big Onest links on Oxblood, plus the latest work as cards.
+- The menu opens as a circle growing from the menu button: big Onest links on Graphite, plus the latest work as cards.
 
 ### Ring (signature)
 - A Daairah Red stroke, 1.4–2.5px. It is the loader (draws with load progress), the cursor (36px, grows to 96px with View / Play / Drag), the services progress ring and the hero reel frame, with disciplines orbiting along a text path.

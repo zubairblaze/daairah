@@ -2,9 +2,20 @@ type Ctx = { gsap: typeof import('gsap').gsap; ScrollTrigger: typeof import('gsa
 
 export function initHome({ gsap, ScrollTrigger, $, $$, RM }: Ctx) {
   const reel = $('#reel')!, ring = $('#ring')!;
-  const circ = () => { const w = innerWidth, h = innerHeight, m = w < 800; const cx = m ? w * 0.5 : w * 0.73, cy = m ? h * 0.7 : h * 0.54, r = m ? Math.min(w * 0.34, h * 0.2) : Math.min(w * 0.2, h * 0.33); return { w, h, cx, cy, r }; };
-  const place = () => { const g = circ(); Object.assign(ring.style, { left: g.cx - g.r + 'px', top: g.cy - g.r + 'px', width: g.r * 2 + 'px', height: g.r * 2 + 'px' }); return g; };
-  const clip = (g: ReturnType<typeof circ>, p: number) => `inset(${(g.cy - g.r) * (1 - p)}px ${(g.w - g.cx - g.r) * (1 - p)}px ${(g.h - g.cy - g.r) * (1 - p)}px ${(g.cx - g.r) * (1 - p)}px round ${g.r * (1 - p)}px)`;
+  // Desktop: the reel fills the hero. Phones: the reel is a 4:3 frame so wide key visuals are not cut to a sliver.
+  const circ = () => {
+    const w = innerWidth, vh = innerHeight;
+    if (w >= 800) return { w, h: vh, cx: w * 0.73, cy: vh * 0.54, r: Math.min(w * 0.2, vh * 0.33), top: 0, lift: 0 };
+    const h = Math.round(w * 0.75), top = Math.round(Math.min(vh - h - 56, vh * 0.7 - h / 2));
+    return { w, h, cx: w / 2, cy: h / 2, r: Math.min(w * 0.34, h * 0.46), top, lift: top - (vh - h) / 2 };
+  };
+  const place = () => {
+    const g = circ(), m = g.w < 800;
+    Object.assign(reel.style, { top: m ? g.top + 'px' : '', height: m ? g.h + 'px' : '', bottom: m ? 'auto' : '' });
+    Object.assign(ring.style, { left: g.cx - g.r + 'px', top: g.top + g.cy - g.r + 'px', width: g.r * 2 + 'px', height: g.r * 2 + 'px' });
+    return g;
+  };
+  const clip = (g: ReturnType<typeof circ>, p: number) => `inset(${(g.cy - g.r) * (1 - p)}px ${(g.w - g.cx - g.r) * (1 - p)}px ${(g.h - g.cy - g.r) * (1 - p)}px ${(g.cx - g.r) * (1 - p)}px round ${g.r * (1 - p) + (g.w < 800 ? 20 * p : 0)}px)`;
   reel.style.clipPath = clip(place(), 0);
   addEventListener('resize', () => { if (!ScrollTrigger.isScrolling()) reel.style.clipPath = clip(place(), 0); });
 
@@ -58,13 +69,13 @@ export function initHome({ gsap, ScrollTrigger, $, $$, RM }: Ctx) {
   mm.add('(prefers-reduced-motion: no-preference)', () => {
     const o = { p: 0 };
     gsap.timeline({ scrollTrigger: { trigger: '#hero', start: 'top top', end: '+=120%', pin: true, scrub: 1, invalidateOnRefresh: true, onRefresh: place } })
-      .to(o, { p: 1, ease: 'power2.inOut', onUpdate: () => { reel.style.clipPath = clip(circ(), o.p); } }, 0)
+      .to(o, { p: 1, ease: 'power2.inOut', onUpdate: () => { const g = circ(); reel.style.clipPath = clip(g, o.p); reel.style.transform = g.lift ? `translateY(${-g.lift * o.p}px)` : ''; } }, 0)
       .to('#ring', { scale: 2.2, opacity: 0, ease: 'power2.in' }, 0)
       .to('.hhead', { yPercent: -12, opacity: 0, ease: 'power1.in' }, 0)
       .to('.scrollcue', { opacity: 0, duration: 0.1 }, 0)
       .to('#cap', { opacity: 1, duration: 0.2 }, 0.8);
 
-    if (innerWidth > 800) {
+    {
       const tr = $('#track')!;
       const dist = () => tr.scrollWidth - innerWidth;
       gsap.to(tr, { x: () => -dist(), ease: 'none', scrollTrigger: { trigger: '#services', start: 'top top', end: () => '+=' + dist(), pin: true, scrub: 1, invalidateOnRefresh: true, onUpdate: (s) => { ($('#pr') as unknown as SVGElement).style.strokeDashoffset = String(251.3 * (1 - s.progress)); } } });
