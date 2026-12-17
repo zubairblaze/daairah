@@ -1,0 +1,7 @@
+<!-- @dsCard group="Signature" height=380 subtitle="The circle: a red ring with orbiting disciplines, framing the reel" -->
+<div class="ds-root ds-ch-white" style="padding:28px;display:flex;gap:48px;align-items:center">
+<div style="position:relative;width:300px;height:300px;flex:none">
+<img src="/_blob/f3f17a91cdfb2df0d2967dd30b33f60b" alt="Gardenia packaging, the reel inside the ring" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:50%">
+<svg class="ds-ring" viewBox="0 0 200 200" style="position:absolute;inset:0;overflow:visible;color:#141010"><defs><path id="rp" d="M100,100 m-88,0 a88,88 0 1,1 176,0 a88,88 0 1,1 -176,0"/></defs><circle cx="100" cy="100" r="100"/><g id="rt"><text><textPath href="#rp">BRANDING · PACKAGING · CAMPAIGNS · SOCIAL · FILM · WEB · BRANDING · PACKAGING · CAMPAIGNS ·</textPath></text></g></svg></div>
+<p style="margin:0;max-width:36ch;color:var(--ink-muted)">The reel plays inside the circle. Scrolling opens it to a full-bleed frame. The text ring turns once every 30 seconds and stops under reduced motion.</p></div>
+<script>{const g=document.getElementById('rt'),q=matchMedia('(prefers-reduced-motion: reduce)');let a=0,run=null;const tick=()=>{a=(a+0.2)%360;g.setAttribute('transform','rotate('+a+' 100 100)');run=requestAnimationFrame(tick)};const set=()=>{if(q.matches){cancelAnimationFrame(run);run=null}else if(!run)tick()};q.addEventListener('change',set);set()}</script>

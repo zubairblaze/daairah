@@ -1,0 +1,109 @@
+/* Daairah component styles. Load after tokens.css. Every value comes from a token. */
+@import url("https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=Hanken+Grotesk:wght@400;500;600&display=swap");
+
+.ds-root{font:400 17px/1.55 var(--font-text);color:var(--ink);background:var(--surface);-webkit-font-smoothing:antialiased}
+.ds-root *{box-sizing:border-box}
+.ds-serif{font-family:var(--font-display);font-weight:400;letter-spacing:-.01em}
+.ds-ch-white{background:var(--chapter-white);color:#141010}
+.ds-ch-ox{background:var(--chapter-oxblood);color:#F4EDEB}
+.ds-ch-night{background:var(--chapter-night);color:#F4EDEB}
+.ds-ch-red{background:var(--chapter-red);color:var(--on-red)}
+
+/* buttons: every button is a pill or a circle */
+.ds-btn{display:inline-flex;align-items:center;gap:var(--space-2);min-height:44px;padding:10px 20px;border-radius:var(--radius-pill);border:1px solid transparent;font:500 15px/1.35 var(--font-text);cursor:pointer;text-decoration:none;transition:background-color .25s cubic-bezier(.2,.8,.2,1),color .25s,border-color .25s,transform .3s cubic-bezier(.2,.8,.2,1)}
+.ds-btn:focus-visible,.ds-pill:focus-visible,.ds-chip:focus-visible,.ds-round:focus-visible{outline:2px solid var(--daairah-red);outline-offset:3px}
+.ds-ch-red .ds-btn:focus-visible,.ds-ch-red .ds-chip:focus-visible{outline-color:var(--on-red)}
+.ds-btn-red{background:var(--daairah-red);color:var(--on-red)}
+.ds-btn-red:hover{background:var(--red-deep)}
+.ds-btn-ink{background:#141010;color:#FFFFFF;padding:18px 36px;font-size:17px;font-weight:600}
+.ds-btn-ink:hover{transform:scale(1.04)}
+.ds-btn-ghost{border-color:var(--control-border);color:inherit;background:none}
+.ds-btn-ghost:hover{border-color:currentColor}
+.ds-round{width:52px;height:52px;border-radius:50%;border:1px solid var(--control-border);background:none;color:inherit;display:inline-grid;place-items:center;font-size:18px;cursor:pointer;transition:background-color .25s,border-color .25s,color .25s}
+.ds-round:hover{background:var(--daairah-red);border-color:var(--daairah-red);color:var(--on-red)}
+.ds-burger{width:44px;height:44px}
+.ds-burger i{display:block;width:16px;height:1.5px;background:currentColor;box-shadow:0 5px 0 currentColor;transform:translateY(-2.5px)}
+
+/* pills: filters and view toggle */
+.ds-seg{display:inline-flex;padding:4px;border-radius:var(--radius-pill);border:1px solid var(--control-border)}
+.ds-seg button{min-height:44px;padding:10px 18px;border-radius:var(--radius-pill);border:0;background:none;color:inherit;font:500 15px var(--font-text);cursor:pointer}
+.ds-seg button[aria-pressed=true]{background:#F4EDEB;color:#141010}
+.ds-pill{min-height:44px;padding:10px 18px;border-radius:var(--radius-pill);border:1px solid var(--control-border);background:none;color:inherit;font:500 15px var(--font-text);cursor:pointer;transition:background-color .25s,border-color .25s,color .25s}
+.ds-pill:hover{border-color:currentColor}
+.ds-pill[aria-pressed=true]{background:var(--daairah-red);border-color:var(--daairah-red);color:var(--on-red)}
+
+/* chips: multi-select on the red chapter */
+.ds-chip{min-height:44px;padding:10px 18px;border-radius:var(--radius-pill);border:1px solid var(--on-red);background:none;color:var(--on-red);font:500 15px var(--font-text);cursor:pointer;transition:background-color .25s,color .25s}
+.ds-chip[aria-pressed=true]{background:var(--on-red);color:var(--daairah-red)}
+
+/* tags: on imagery */
+.ds-tag{display:inline-block;font:500 13px/1.3 var(--font-text);padding:5px 11px;border-radius:var(--radius-pill);background:rgba(20,16,16,.72);color:#FFFFFF}
+
+/* project card: a frame in the client's own colour */
+.ds-card{display:block;border-radius:var(--radius-lg);padding:10px;color:var(--c,#F4EDEB);background:var(--bg,#17181B);text-decoration:none}
+.ds-card .im{position:relative;border-radius:var(--radius-md);overflow:hidden;aspect-ratio:4/5}
+.ds-card img{width:100%;height:100%;object-fit:cover;display:block;transition:transform 1s cubic-bezier(.2,.8,.2,1)}
+.ds-card:hover img{transform:scale(1.06)}
+.ds-card .tags{position:absolute;top:12px;left:12px;display:flex;gap:6px;flex-wrap:wrap}
+.ds-card .tx{padding:16px 8px 8px;display:flex;justify-content:space-between;gap:16px;align-items:end}
+.ds-card h3{margin:0;font:400 clamp(22px,2.1vw,30px)/1.1 var(--font-display)}
+.ds-card p{margin:6px 0 0;font-size:15px}
+.ds-card .cl{font:500 14px var(--font-text);text-align:right;max-width:45%}
+
+/* spine: a full-width band in the client's colour */
+.ds-spine{display:flex;align-items:center;justify-content:space-between;gap:20px;border-radius:var(--radius-md);padding:0 28px;min-height:110px;color:var(--c);background:var(--bg);text-decoration:none;transition:min-height .5s cubic-bezier(.2,.8,.2,1),margin .5s cubic-bezier(.2,.8,.2,1)}
+.ds-spine .st{font:500 17px var(--font-text)}
+.ds-spine .nm{font:400 clamp(30px,4vw,56px)/1 var(--font-display);white-space:nowrap}
+.ds-spine .rt{display:flex;align-items:center;gap:20px}
+.ds-spine .th{width:0;height:96px;border-radius:var(--radius-sm);overflow:hidden;flex:none;transition:width .5s cubic-bezier(.2,.8,.2,1)}
+.ds-spine .th img{width:200px;height:100%;object-fit:cover;display:block}
+.ds-spine:hover,.ds-spine:focus-visible{margin-inline:0!important;min-height:140px}
+.ds-spine:hover .th,.ds-spine:focus-visible .th{width:170px}
+
+/* service panel */
+.ds-svc{display:grid;grid-template-columns:1.25fr 1fr;gap:32px;background:var(--night-panel);color:#F4EDEB;border-radius:var(--radius-xl);padding:14px;min-height:420px}
+.ds-svc .im{border-radius:18px;overflow:hidden}
+.ds-svc img{width:100%;height:100%;object-fit:cover;display:block}
+.ds-svc .tx{display:flex;flex-direction:column;justify-content:space-between;padding:24px 12px 12px 0}
+.ds-svc h3{margin:0;font:400 clamp(32px,3.6vw,44px)/1.08 var(--font-display)}
+.ds-svc p{margin:14px 0 0;font-size:19px;line-height:1.5;color:#B3A6A1;max-width:26ch}
+.ds-svc ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:var(--space-2)}
+.ds-svc li{font:500 14px var(--font-text);padding:7px 13px;border:1px solid #7D706C;border-radius:var(--radius-pill)}
+
+/* fields: underline only, on the red chapter */
+.ds-field label{display:block;font:500 15px var(--font-text);margin-bottom:10px}
+.ds-field input,.ds-field textarea{width:100%;background:none;border:0;border-bottom:1.5px solid var(--on-red);color:var(--on-red);font:400 16px var(--font-text);padding:10px 0;border-radius:0}
+.ds-field input:focus,.ds-field textarea:focus{outline:none;border-bottom-width:3px;padding-bottom:8.5px}
+.ds-field .err{margin:8px 0 0;font:500 14px var(--font-text)}
+.ds-field.invalid input{border-bottom-style:dashed}
+
+/* ring: the circle motif */
+.ds-ring circle{fill:none;stroke:var(--daairah-red);stroke-width:1.4}
+.ds-ring text{font:500 11px var(--font-text);letter-spacing:.06em;fill:currentColor}
+
+/* segmented progress */
+.ds-bars{display:flex;gap:6px}
+.ds-bars i{flex:1;height:3px;border-radius:2px;background:var(--hairline);overflow:hidden}
+.ds-bars i::after{content:"";display:block;height:100%;width:0;background:var(--ink);transition:width .5s cubic-bezier(.2,.8,.2,1)}
+.ds-bars i.on::after{width:100%}
+
+/* client marquee */
+.ds-mq{overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.ds-mq .tr{display:flex;width:max-content;animation:ds-mq 40s linear infinite}
+.ds-mq:hover .tr{animation-play-state:paused}
+.ds-mq a{display:flex;align-items:center;gap:14px;padding:0 26px;font:400 clamp(30px,4.4vw,56px)/1.25 var(--font-display);color:#8A7F7C;text-decoration:none;white-space:nowrap;transition:color .3s}
+.ds-mq a::before{content:"";width:.45em;height:.45em;border-radius:50%;background:var(--daairah-red);transform:scale(0);transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.ds-mq a:hover,.ds-mq a:focus-visible{color:var(--ink)}
+.ds-mq a:hover::before,.ds-mq a:focus-visible::before{transform:scale(1)}
+@keyframes ds-mq{to{transform:translateX(-50%)}}
+
+/* cursor */
+.ds-cursor{width:36px;height:36px;border:1.5px solid var(--daairah-red);border-radius:50%;display:grid;place-items:center;transition:width .35s cubic-bezier(.2,.8,.2,1),height .35s cubic-bezier(.2,.8,.2,1),background-color .3s}
+.ds-cursor span{font:600 13px var(--font-text);color:var(--on-red);opacity:0;transition:opacity .2s}
+.ds-cursor.on{width:96px;height:96px;background:var(--daairah-red)}
+.ds-cursor.on span{opacity:1}
+
+@media (prefers-reduced-motion: reduce){
+ .ds-mq .tr{animation:none}
+ .ds-root *,.ds-root *::before,.ds-root *::after{transition-duration:.01s!important}
+}

@@ -1,0 +1,6 @@
+<!-- @dsCard group="Proof" height=300 subtitle="Real testimonial with segmented progress and arrows" -->
+<div class="ds-root ds-ch-white" style="padding:28px">
+<div style="display:flex;justify-content:space-between;align-items:center;gap:20px;margin-bottom:24px"><div class="ds-bars" id="bars" style="flex:1;max-width:360px"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></div><span style="display:flex;gap:8px"><button class="ds-round" id="p" aria-label="Previous quote">&larr;</button><button class="ds-round" id="n" aria-label="Next quote">&rarr;</button></span></div>
+<blockquote id="q" class="ds-serif" style="margin:0;font-size:40px;line-height:1.12;max-width:24ch">“A very creative and competent team focused on enhancing our brand’s awareness through BTL and ATL campaigns in the Middle East.”</blockquote>
+<p style="margin:16px 0 0;font:500 14px var(--font-text)">UnionPay <span style="color:var(--ink-muted)">· Campaigns</span></p></div>
+<script>{let i=1;const b=[...document.querySelectorAll('#bars i')],s=()=>b.forEach((x,j)=>x.classList.toggle('on',j<=i));document.getElementById('n').onclick=()=>{i=Math.min(4,i+1);s()};document.getElementById('p').onclick=()=>{i=Math.max(0,i-1);s()}}</script>
