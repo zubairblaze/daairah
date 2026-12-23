@@ -1,0 +1,15 @@
+---
+// Type-led cover for case studies that have no images (styled after Daairah's case-study deck).
+import type { CollectionEntry } from 'astro:content';
+interface Props { w: CollectionEntry<'work'>; size?: 'card' | 'hero' | 'next' }
+const { w, size = 'card' } = Astro.props;
+const d = w.data;
+const m = d.metrics[0];
+---
+<div class:list={['tc', `tc-${size}`]} role="img" aria-label={`${d.client}: ${d.result ?? d.headline ?? d.title}`}>
+  <div class="tc-top" aria-hidden="true"><span>Daairah</span><span>Case study</span><span>{d.year}</span></div>
+  <b class="tc-n" aria-hidden="true">{d.client}</b>
+  <div class="tc-b" aria-hidden="true">
+    {m ? <><span class="tc-v">{m.value}</span><span class="tc-l">{m.label}</span></> : <span class="tc-h">{d.headline}</span>}
+  </div>
+</div>

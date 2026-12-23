@@ -7,6 +7,6 @@ image: "../../assets/work/win8s.webp"
 imageAlt: "Pepe’s Piri Piri social campaign"
 chips: ["Strategy", "SEO", "Website optimisation", "Campaign planning"]
 included: ["Marketing strategy built for a better return on investment", "Market insight and trend tracking", "Campaign planning and supervision", "Building the right target groups", "Website management and optimisation", "Search engine optimisation", "Website speed and performance"]
-related: ["Social", "Campaigns", "Web"]
+related: ["Performance", "Social", "Campaigns", "Web"]
 ---
 

@@ -3,24 +3,37 @@ import { getCollection } from 'astro:content';
 import { Image } from 'astro:assets';
 import Base from '../../layouts/Base.astro';
 import PageHead from '../../components/PageHead.astro';
+import TypeCover from '../../components/TypeCover.astro';
 export async function getStaticPaths() {
   const cs = (await getCollection('work')).filter((w) => w.data.caseStudy).sort((a, b) => a.data.order - b.data.order);
   return cs.map((w, i) => ({ params: { slug: w.id }, props: { w, next: cs[(i + 1) % cs.length] } }));
 }
 const { w, next } = Astro.props;
 const d = w.data;
-const meta = [['Client', d.client], ['Services', d.services.join(', ')], ['Industry', d.industry], ['Market', d.market], ['Year', d.year]].filter(([, v]) => v);
+const text = !d.cover;
+const meta = [['Client', d.client], ['Services', d.services.join(', ')], ['Industry', d.industry], ['Market', d.market], ['Timeline', d.timeline], ['Year', d.year]].filter(([, v]) => v);
 ---
-<Base title={`${d.client} case study`} description={`${d.client}: ${d.summary}. A Daairah case study.`} image={undefined}>
+<Base title={`${d.client} case study`} description={`${d.client}: ${d.result ?? d.summary}. A Daairah case study.`} image={undefined}>
   <section data-bg="#F8F3F2" data-tone="light" style="--sbg:#F8F3F2">
-    <PageHead title={d.title} crumbs={[{ label: 'Work', href: '/work/' }, { label: 'Case study', href: Astro.url.pathname }]} lead={d.summary} />
+    <PageHead title={d.title} crumbs={[{ label: 'Work', href: '/work/' }, { label: 'Case study', href: Astro.url.pathname }]} lead={text ? d.headline : d.summary} />
     <div class="wrap">
-      <div class:list={["cs-hero rv", { tall: d.cover.height > d.cover.width }]} style={`--bg:${d.bg}`} data-cur="Scroll"><Image src={d.cover} alt={d.coverAlt} widths={[800, 1400, 2000]} sizes="(max-width:1440px) 94vw, 1344px" loading="eager" /></div>
+      {d.cover ? (
+        <div class:list={['cs-hero rv', { tall: d.cover.height > d.cover.width }]} style={`--bg:${d.bg}`} data-cur="Scroll"><Image src={d.cover} alt={d.coverAlt} widths={[800, 1400, 2000]} sizes="(max-width:1440px) 94vw, 1344px" loading="eager" /></div>
+      ) : (
+        <div class="cs-type rv"><TypeCover w={w} size="hero" /></div>
+      )}
+      {d.metrics.length > 0 && <ul class="figs">{d.metrics.map((m) => <li class="rv"><b>{m.value}</b><span>{m.label}</span></li>)}</ul>}
       <div class="meta">
         <dl class="rv">{meta.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
         <div>
           {d.result && <p class="result rv">{d.result}.</p>}
-          <ol class="story">{d.steps.map((s) => <li class="rv"><h3>{s.title}</h3><p>{s.text}</p></li>)}</ol>
+          {d.steps.length > 0 && <ol class="story">{d.steps.map((s) => <li class="rv"><h3>{s.title}</h3><p>{s.text}</p></li>)}</ol>}
+          {(d.strategy.length > 0 || d.outcomes.length > 0) && (
+            <div class="csr">
+              {d.strategy.length > 0 && <div class="rv"><h3>Strategy</h3><ul>{d.strategy.map((x) => <li>{x}</li>)}</ul></div>}
+              {d.outcomes.length > 0 && <div class="rv"><h3>Results</h3><ul class="won">{d.outcomes.map((x) => <li>{x}</li>)}</ul></div>}
+            </div>
+          )}
         </div>
       </div>
     </div>
@@ -47,8 +60,8 @@ const meta = [['Client', d.client], ['Services', d.services.join(', ')], ['Indus
 
   <section class="section" data-bg="#F8F3F2" data-tone="light" style="--sbg:#F8F3F2;padding-top:clamp(40px,6vw,80px)">
     <div class="wrap">
-      <a class="next rv" href={`/work/${next.id}/`} style={`--bg:${next.data.bg}`} data-cur="Next">
-        <Image src={next.data.cover} alt="" widths={[800, 1400]} sizes="94vw" />
+      <a class:list={['next rv', { txt: !next.data.cover }]} href={`/work/${next.id}/`} style={`--bg:${next.data.bg}`} data-cur="Next">
+        {next.data.cover ? <Image src={next.data.cover} alt="" widths={[800, 1400]} sizes="94vw" /> : <TypeCover w={next} size="next" />}
         <span class="t"><span><small>Next case study</small><h2>{next.data.client}</h2></span><span class="round" aria-hidden="true">→</span></span>
       </a>
     </div>

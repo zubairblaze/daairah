@@ -2,7 +2,7 @@ import { defineCollection } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
 
-export const DISCIPLINES = ['Branding', 'Packaging', 'Campaigns', 'Social', 'Film & animation', 'Web'] as const;
+export const DISCIPLINES = ['Branding', 'Packaging', 'Campaigns', 'Social', 'Film & animation', 'Web', 'Performance'] as const;
 
 const work = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/work' }),
@@ -13,8 +13,9 @@ const work = defineCollection({
       summary: z.string(),
       tags: z.array(z.enum(DISCIPLINES)),
       services: z.array(z.string()).default([]),
-      cover: image(),
-      coverAlt: z.string(),
+      /** Leave out for a text-only case study: it gets a type-led cover instead. */
+      cover: image().optional(),
+      coverAlt: z.string().default(''),
       /** CSS object-position for crops of wide covers, e.g. "30% 50%". */
       coverPos: z.string().default('50% 50%'),
       gallery: z.array(z.object({ src: image(), alt: z.string() })).default([]),
@@ -28,6 +29,12 @@ const work = defineCollection({
       result: z.string().optional(),
       quote: z.object({ text: z.string(), by: z.string() }).optional(),
       steps: z.array(z.object({ title: z.string(), text: z.string() })).default([]),
+      /** Text-only case studies: headline, timeline, big figures, and strategy / results lists. */
+      headline: z.string().optional(),
+      timeline: z.string().optional(),
+      metrics: z.array(z.object({ value: z.string(), label: z.string() })).default([]),
+      strategy: z.array(z.string()).default([]),
+      outcomes: z.array(z.string()).default([]),
     }),
 });
 
