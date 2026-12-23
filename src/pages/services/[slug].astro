@@ -1,6 +1,7 @@
 ---
 import { getCollection } from 'astro:content';
 import { Image } from 'astro:assets';
+import TypeCover from '../../components/TypeCover.astro';
 import Base from '../../layouts/Base.astro';
 import PageHead from '../../components/PageHead.astro';
 import Process from '../../components/Process.astro';
@@ -11,7 +12,8 @@ export async function getStaticPaths() {
 }
 const { s, next } = Astro.props;
 const d = s.data;
-const work = (await getCollection('work')).filter((w) => w.data.tags.some((t) => d.related.includes(t))).sort((a, b) => Number(b.data.caseStudy) - Number(a.data.caseStudy) || a.data.order - b.data.order).slice(0, 3);
+const lead = (w: { data: { tags: string[] } }) => Number(w.data.tags.includes(d.related[0]));
+const work = (await getCollection('work')).filter((w) => w.data.tags.some((t) => d.related.includes(t))).sort((a, b) => lead(b) - lead(a) || Number(b.data.caseStudy) - Number(a.data.caseStudy) || a.data.order - b.data.order).slice(0, 3);
 ---
 <Base title={d.title} description={`${d.title} from Daairah: ${d.lead}`} formTitle={`Let’s talk ${d.title.toLowerCase()}.`}>
   <section data-bg="#F8F3F2" data-tone="light" style="--sbg:#F8F3F2">
@@ -34,7 +36,7 @@ const work = (await getCollection('work')).filter((w) => w.data.tags.some((t) =>
         <div class="shead"><h2 class="rv">Related work.</h2><a class="pill ghost rv" href="/work/">All work <span class="ar" aria-hidden="true">→</span></a></div>
         <div class="shelf" style="--n:3">
           {work.map((w, i) => {
-            const inner = (<><div class="im"><Image src={w.data.cover} alt={w.data.coverAlt} style={`object-position:${w.data.coverPos}`} widths={[360, 560, 720]} sizes="(max-width:860px) 92vw, 31vw" /><div class="tags">{w.data.caseStudy && <span class="cs">Case study</span>}{w.data.tags.map((t) => <span>{t}</span>)}</div></div><div class="tx"><div><h3>{w.data.title}</h3><p>{w.data.summary}</p></div><span class="cl">{w.data.client}</span></div></>);
+            const inner = (<><div class="im">{w.data.cover ? <Image src={w.data.cover} alt={w.data.coverAlt} style={`object-position:${w.data.coverPos}`} widths={[360, 560, 720]} sizes="(max-width:860px) 92vw, 31vw" /> : <TypeCover w={w} />}<div class="tags">{w.data.caseStudy && <span class="cs">Case study</span>}{w.data.tags.map((t) => <span>{t}</span>)}</div></div><div class="tx"><div><h3>{w.data.title}</h3><p>{w.data.summary}</p></div><span class="cl">{w.data.client}</span></div></>);
             return <div class="col">{w.data.caseStudy ? <a class="card rv" href={`/work/${w.id}/`} data-cur="View" style={`--bg:${w.data.bg};--fg:${w.data.fg}`}>{inner}</a> : <a class="card rv" href="/work/" data-cur="View" style={`--bg:${w.data.bg};--fg:${w.data.fg}`}>{inner}</a>}</div>;
           })}
         </div>

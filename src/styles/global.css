@@ -325,3 +325,39 @@ dialog.lb .x{position:absolute;top:-14px;right:-14px;width:48px;height:48px;bord
 /* Chapters: with JS the body colour morphs between sections; without it each section paints its own ground. */
 html:not(.js) [data-tone][data-bg]{background:var(--sbg)}
 .cform .note{color:var(--muted-d)}
+
+/* type-led covers for text-only case studies */
+.tc{container-type:inline-size;position:relative;width:100%;height:100%;background:#F3F1EA;color:#141010;display:flex;flex-direction:column;justify-content:space-between;padding:7% 7% 8%;overflow:hidden}
+.tc-top{display:flex;justify-content:space-between;gap:8px;font-size:max(11px,3.6cqi);padding-bottom:2.4cqi;border-bottom:max(1px,.4cqi) solid #141010}
+.tc-n{display:block;font:500 clamp(28px,19cqi,200px)/.86 var(--disp);letter-spacing:-.06em;color:var(--red);text-wrap:balance;transition:transform .8s var(--ease);transform-origin:0 50%}
+.card:hover .tc-n,.next:hover .tc-n{transform:scale(1.04)}
+.tc-b{display:flex;flex-direction:column;gap:1.2cqi}
+.tc-v{font:500 clamp(22px,11cqi,120px)/1 var(--disp);letter-spacing:-.04em}
+.tc-l,.tc-h{font-size:max(13px,4.2cqi);line-height:1.3;max-width:26ch}
+.tc-h{font:500 max(16px,6.4cqi)/1.15 var(--disp);letter-spacing:-.02em}
+.card .im .tc{position:absolute;inset:0}
+.card .tags span{backdrop-filter:none}
+.tc-th{display:flex;align-items:center;justify-content:center;width:180px;height:100%;background:#F3F1EA;color:var(--red);font:500 26px/1 var(--disp);letter-spacing:-.03em}
+.cs-type{border-radius:28px;overflow:hidden;aspect-ratio:3/1}
+.cs-type .tc{padding:2.6% 3.2% 3%}
+.cs-type .tc-b{display:none}
+.cs-type .tc-top{font-size:max(12px,1.2cqi);padding-bottom:1.2cqi;border-bottom-width:max(1px,.12cqi)}
+.cs-type .tc-n{font-size:clamp(48px,12.5cqi,210px)}
+.cs-type .tc-v{font-size:clamp(28px,4.6cqi,72px)}.cs-type .tc-l{font-size:max(14px,1.5cqi)}.cs-type .tc-h{font-size:clamp(20px,2.6cqi,40px)}
+@media(max-width:700px){.cs-type{aspect-ratio:4/3;border-radius:20px}.cs-type .tc{padding:6%}.cs-type .tc-top{font-size:12px}.cs-type .tc-n{font-size:21cqi}.cs-type .tc-v{font-size:12cqi}.cs-type .tc-l{font-size:14px}.cs-type .tc-h{font-size:7cqi}}
+.figs{list-style:none;margin:clamp(24px,3vw,40px) 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:var(--g);border-top:1px solid color-mix(in srgb,var(--fg) 18%,transparent);padding-top:28px}
+.figs b{display:block;font:500 clamp(48px,6.4vw,96px)/1 var(--disp);letter-spacing:-.045em}
+.figs span{display:block;margin-top:10px;color:var(--fgm);font-size:clamp(16px,1.3vw,19px)}
+.csr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--g);margin-top:clamp(40px,5vw,72px)}
+.csr h3{font-size:clamp(26px,2.6vw,40px);color:var(--red);padding-bottom:16px;border-bottom:1px solid color-mix(in srgb,var(--fg) 18%,transparent)}
+.csr ul{list-style:none;margin:0;padding:0}
+.csr li{display:flex;gap:14px;padding:16px 0;border-bottom:1px solid color-mix(in srgb,var(--fg) 12%,transparent);font-size:clamp(17px,1.3vw,19px)}
+.csr li::before{content:"";flex:none;width:.45em;height:.45em;margin-top:.55em;border-radius:50%;border:1.5px solid var(--red)}
+.csr .won li::before{background:var(--red)}
+@media(max-width:800px){.csr{grid-template-columns:1fr}}
+.next.txt{color:#141010}
+.next.txt .tc{position:absolute;inset:0;padding:3% 3.4%}
+.next.txt .tc-top,.next.txt .tc-b{visibility:hidden}
+.next.txt .tc-n{font-size:clamp(48px,11cqi,180px);opacity:.22}
+.next.txt .round{border-color:#141010}
+.card .tc-top{visibility:hidden}
