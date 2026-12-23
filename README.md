@@ -52,6 +52,10 @@ Then open http://localhost:4321. `npm run build` writes the static site to `dist
 - **Add a project:** drop the image in `src/assets/work/`, copy a file in `src/content/work/`, and change the fields. Set `caseStudy: true` and fill `steps` (and `result`, `quote`, `gallery`) for a full case study.
 - **Change contact details, figures or testimonials:** edit `src/data/site.ts`.
 
+### Text-only case studies
+
+A case study without images (for example the performance-marketing ones: Skindeep, Jockey, Nomad Apparel, Kiko Milano Pakistan, Boutique De Royal) leaves out `cover` and uses `headline`, `timeline`, `metrics`, `strategy` and `outcomes` instead. It gets a type-led cover (brand name in Daairah Red, lead figure in ink) on cards and on its page. Add images later by setting `cover` and `gallery`; the page switches to the image layout on its own.
+
 ### Contact form
 
 There is no server. The form opens a pre-filled email to info@daairah.com ("Send by email"), or a WhatsApp chat with +971 50 903 1129 ("Send on WhatsApp"). Both are set in `src/data/site.ts`. A form service (for example Formspree, or a host's built-in forms) can be added later without changing the design.

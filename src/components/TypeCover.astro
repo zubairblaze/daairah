@@ -10,6 +10,6 @@ const m = d.metrics[0];
   <div class="tc-top" aria-hidden="true"><span>Daairah</span><span>Case study</span><span>{d.year}</span></div>
   <b class="tc-n" aria-hidden="true">{d.client}</b>
   <div class="tc-b" aria-hidden="true">
-    {m ? <><span class="tc-v">{m.value}</span><span class="tc-l">{m.label}</span></> : <span class="tc-h">{d.headline}</span>}
+    {m ? <><span class="tc-v">{m.value}</span><span class="tc-l">{m.label}</span></> : <span class="tc-h">{[d.industry, d.timeline].filter(Boolean).join(' · ')}</span>}
   </div>
 </div>
