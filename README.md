@@ -66,6 +66,24 @@ Old WordPress URLs (`/profolio/`, `/case-studies/`, `/zephyr/`, `/corio/`, `/gun
 
 ## Deploy on cPanel
 
+**Live:** https://daairah.agency/daairah/, served from `public_html/daairah` on the hosting account.
+
+### Direct deploy (preferred)
+
+`scripts/deploy-cpanel.py` pushes `dist/` straight to the live folder through the host's MCP server. It compares every file by SHA-256, uploads only what changed (assets first, pages last, so a live page never points at a missing file), verifies the result, and deletes nothing unless you pass `--prune` (`.zip` files are always kept).
+
+```bash
+export HOSTING_MCP_URL=https://premium231.web-hosting.com/mcp
+export HOSTING_MCP_TOKEN=...            # from the hosting panel; never commit it
+npm run build
+python3 scripts/deploy-cpanel.py          # dry run: lists what would change
+python3 scripts/deploy-cpanel.py --apply  # upload (add --prune to remove stale build files)
+```
+
+Workflow: change on a branch, open a PR, merge to `main`, then build `main` and deploy, so the live folder always matches `main`.
+
+### Manual deploy (zip)
+
 The site is built to live at **https://daairah.agency/daairah/** (set in `astro.config.mjs`). Every link, image and file path includes `/daairah/`.
 
 1. `npm run build`, then zip the *contents* of `dist/` (including the hidden `.htaccess`).
