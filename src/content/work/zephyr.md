@@ -10,6 +10,7 @@ bg: "#13202B"
 fg: "#F4EDEB"
 order: 1
 caseStudy: true
+heroLine: "Brand positioning and e-commerce launch"
 industry: "Fashion, men’s unstitched fabric"
 market: "Pakistan"
 result: "First online store launched, positioned as a premium brand"

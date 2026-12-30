@@ -10,6 +10,7 @@ bg: "#E9E4E6"
 fg: "#141010"
 order: 2.5
 caseStudy: true
+heroLine: "Fare-sale campaigns built for social"
 industry: "Aviation, travel and tourism"
 result: "Everyday scroll moments turned into urgent, low-fare travel action"
 gallery:

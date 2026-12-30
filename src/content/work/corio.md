@@ -9,6 +9,7 @@ bg: "#4B4A33"
 fg: "#F4EDEB"
 order: 2
 caseStudy: true
+heroLine: "Sale campaigns that grew sales by 30%"
 industry: "Footwear"
 market: "Pakistan"
 result: "30% increase in sales during sale events"

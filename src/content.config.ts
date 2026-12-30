@@ -28,6 +28,8 @@ const work = defineCollection({
       year: z.string().optional(),
       result: z.string().optional(),
       quote: z.object({ text: z.string(), by: z.string() }).optional(),
+      /** Set to feature the case study in the homepage hero circle: one short line, e.g. "Brand positioning and e-commerce launch". */
+      heroLine: z.string().optional(),
       steps: z.array(z.object({ title: z.string(), text: z.string() })).default([]),
       /** Text-only case studies: headline, timeline, big figures, and strategy / results lists. */
       headline: z.string().optional(),

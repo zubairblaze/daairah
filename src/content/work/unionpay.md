@@ -10,6 +10,7 @@ fg: "#FFFFFF"
 order: 9
 cover: "../../assets/work/unionpay-world.webp"
 caseStudy: true
+heroLine: "Regional campaigns, from global to local"
 industry: "Fintech and financial services"
 market: "Middle East and Pakistan"
 result: "A global payment network connected to everyday, local confidence"
