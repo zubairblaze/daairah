@@ -1,4 +1,5 @@
 ---
+import { u } from '../lib/url';
 import { getCollection } from 'astro:content';
 import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
@@ -33,7 +34,7 @@ const reel = [
     </div>
     <div class="reel" id="reel" data-cur="Watch">
       {reel.map(([src, alt], i) => <Image src={src} alt={alt} class={i === 0 ? 'on' : ''} widths={[800, 1400]} sizes="100vw" loading="eager" />)}
-      <a class="cap" id="cap" href="/work/"><b>Selected work</b><span>See all projects →</span></a>
+      <a class="cap" id="cap" href={u('/work/')}><b>Selected work</b><span>See all projects →</span></a>
     </div>
     <div class="ring" id="ring" aria-hidden="true"><svg viewBox="0 0 200 200"><defs><path id="rp" d="M100,100 m-88,0 a88,88 0 1,1 176,0 a88,88 0 1,1 -176,0"/></defs><circle cx="100" cy="100" r="100" fill="none" stroke="#D2251F" stroke-width="1.4"/><g id="rt"><text><textPath href="#rp">BRANDING · ADVERTISING · SOCIAL · PERFORMANCE · ANIMATION · WEB · BRANDING · ADVERTISING ·</textPath></text></g></svg></div>
     <div class="scrollcue" aria-hidden="true">Scroll</div>
@@ -48,7 +49,7 @@ const reel = [
     <div class="wrap">
       <div class="shead"><h2 class="rv">Work that went all the way round.</h2></div>
       <WorkBrowser limit={12} />
-      <p style="margin-top:56px;text-align:center"><a class="pill ghost big" href="/work/">See all work <span class="ar" aria-hidden="true">→</span></a></p>
+      <p style="margin-top:56px;text-align:center"><a class="pill ghost big" href={u('/work/')}>See all work <span class="ar" aria-hidden="true">→</span></a></p>
     </div>
   </section>
 
@@ -59,14 +60,14 @@ const reel = [
           <svg class="prog" viewBox="0 0 84 84" aria-hidden="true"><circle cx="42" cy="42" r="40" stroke="rgba(243,236,230,.15)"/><circle id="pr" cx="42" cy="42" r="40" stroke="#D2251F" stroke-dasharray="251.3" stroke-dashoffset="251.3" transform="rotate(-90 42 42)" stroke-linecap="round"/></svg>
           <h2>Six ways we take you round.</h2>
           <p>One team for the whole circle: strategy, design, film and media, under one roof.</p>
-          <a class="pill ghost" href="/services/">All services <span class="ar" aria-hidden="true">→</span></a>
+          <a class="pill ghost" href={u('/services/')}>All services <span class="ar" aria-hidden="true">→</span></a>
         </div>
         {services.map((s) => (
           <article class="svc">
             <div class="im"><Image src={s.data.image} alt={s.data.imageAlt} widths={[600, 1000]} sizes="(max-width:800px) 84vw, 46vw" /></div>
             <div class="tx">
               <div><h3>{s.data.title}</h3><p>{s.data.short}</p></div>
-              <div class="go"><ul class="chiprow">{s.data.chips.map((c) => <li>{c}</li>)}</ul><a class="pill solid" href={`/services/${s.id}/`}>Explore <span class="ar" aria-hidden="true">→</span></a></div>
+              <div class="go"><ul class="chiprow">{s.data.chips.map((c) => <li>{c}</li>)}</ul><a class="pill solid" href={u(`/services/${s.id}/`)}>Explore <span class="ar" aria-hidden="true">→</span></a></div>
             </div>
           </article>
         ))}
@@ -78,7 +79,7 @@ const reel = [
     <div class="wrap">
       <p class="say" id="say">Daairah means circle. We’re the team brands bring in at the brief and still call at the launch, with strategy, design, film and media under one roof in Dubai, Pakistan and the US.</p>
       <Stats />
-      <p style="margin-top:48px"><a class="pill ghost" href="/about/">Meet the studio <span class="ar" aria-hidden="true">→</span></a></p>
+      <p style="margin-top:48px"><a class="pill ghost" href={u('/about/')}>Meet the studio <span class="ar" aria-hidden="true">→</span></a></p>
     </div>
   </section>
 

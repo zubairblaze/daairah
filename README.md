@@ -62,17 +62,20 @@ There is no server. The form opens a pre-filled email to info@daairah.com ("Send
 
 ### Redirects
 
-Old WordPress URLs (`/profolio/`, `/case-studies/`, `/zephyr/`, `/corio/`, `/gun-smoke/` and others) are listed in `astro.config.mjs`. Astro writes a redirect page for each, and `public/_redirects` gives real 301s on Netlify or Cloudflare Pages. On cPanel, `public/.htaccess` does the same (keep it in step with the list).
+Old WordPress URLs (`/profolio/`, `/case-studies/`, `/zephyr/`, `/corio/`, `/gun-smoke/` and others) are listed in `astro.config.mjs`. Astro writes a redirect page for each, and `public/_redirects` gives real 301s on Netlify or Cloudflare Pages. On cPanel, the generated `.htaccess` carries them too, when the site is built for a domain root.
 
 ## Deploy on cPanel
 
-1. `npm run build`, then zip the *contents* of `dist/` (including the hidden `.htaccess`).
-2. In cPanel, back up the current site (Files › Backup, or compress `public_html` in File Manager) and export the WordPress database.
-3. Move the old WordPress files out of `public_html` (into a folder outside it), so none are served alongside the new site.
-4. Upload the zip into `public_html`, extract it, and delete the zip. `index.html` and `.htaccess` must sit directly in `public_html`.
-5. In Cloudflare, purge the cache, then check `/`, `/work/`, `/zephyr` (should 301 to `/work/zephyr/`) and a missing page (custom 404).
+The site is built to live at **https://daairah.agency/daairah/** (set in `astro.config.mjs`). Every link, image and file path includes `/daairah/`.
 
-`public/.htaccess` holds the old-URL 301s, the custom 404, trailing slashes, compression and caching. HTTPS and www are left to Cloudflare; rules for them are in the file, commented out.
+1. `npm run build`, then zip the *contents* of `dist/` (including the hidden `.htaccess`).
+2. In cPanel File Manager, open the daairah.agency document root and create a folder named `daairah`.
+3. Upload the zip into that folder, extract it, and delete the zip. `index.html` and `.htaccess` must sit directly in `daairah/`.
+4. Check `https://daairah.agency/daairah/`, `/daairah/work/`, and a missing page such as `/daairah/abc` (custom 404). Purge the Cloudflare cache if the domain uses it.
+
+To build for a domain root instead (for example daairah.com later): `SITE_URL=https://daairah.com SITE_BASE=/ npm run build`. That build also adds the old WordPress 301s to `.htaccess` and writes `_redirects`.
+
+`.htaccess` and `robots.txt` are generated at build time; edit `deploy/htaccess` (the `{{BASE}}` placeholder is filled in). The `.htaccess` holds the custom 404, trailing slashes, compression and caching. HTTPS is left to the host or Cloudflare; a rule for it is in the file, commented out.
 
 ## Before launch
 

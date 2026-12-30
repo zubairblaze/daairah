@@ -1,11 +1,12 @@
 ---
+import { u } from '../lib/url';
 import Logo from './Logo.astro';
 ---
 <a class="skip" href="#main">Skip to content</a>
 <header class="nav">
-  <a href="/" aria-label="Daairah home"><Logo /></a>
+  <a href={u('/')} aria-label="Daairah home"><Logo /></a>
   <div class="navr">
-    <a class="pill solid" href="/contact/">Start a project</a>
+    <a class="pill solid" href={u('/contact/')}>Start a project</a>
     <button class="burger" id="mb" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><i></i></button>
   </div>
 </header>

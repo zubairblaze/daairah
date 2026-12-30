@@ -1,4 +1,5 @@
 ---
+import { u } from '../lib/url';
 import Base from '../layouts/Base.astro';
 import PageHead from '../components/PageHead.astro';
 import Marquee from '../components/Marquee.astro';
@@ -25,7 +26,7 @@ import { team, site } from '../data/site';
 
   <section class="section tone-dark" data-bg="#1A1A1A" data-tone="dark" style="--sbg:#1A1A1A">
     <div class="wrap">
-      <div class="shead"><h2 class="rv">A little of the work.</h2><a class="pill ghost rv" href="/work/">All work <span class="ar" aria-hidden="true">→</span></a></div>
+      <div class="shead"><h2 class="rv">A little of the work.</h2><a class="pill ghost rv" href={u('/work/')}>All work <span class="ar" aria-hidden="true">→</span></a></div>
       <WorkBrowser limit={6} filters={false} />
     </div>
   </section>

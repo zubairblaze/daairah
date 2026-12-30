@@ -1,4 +1,5 @@
 ---
+import { u } from '../lib/url';
 import Base from '../layouts/Base.astro';
 ---
 <Base title="Page not found" form={false} description="This page went round the bend.">
@@ -7,7 +8,7 @@ import Base from '../layouts/Base.astro';
       <svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="96" fill="none" stroke="#D2251F" stroke-width="2" stroke-dasharray="520 83" stroke-linecap="round"/></svg>
       <h1>This page went round the bend.</h1>
       <p>The link may be old, or the page has moved in the redesign.</p>
-      <p class="acts"><a class="pill solid big" href="/">Back home</a><a class="pill ghost big" href="/work/">See the work</a></p>
+      <p class="acts"><a class="pill solid big" href={u('/')}>Back home</a><a class="pill ghost big" href={u('/work/')}>See the work</a></p>
     </div>
   </section>
 </Base>

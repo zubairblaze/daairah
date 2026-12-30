@@ -1,3 +1,4 @@
+import { u } from '../lib/url';
 export const site = {
   name: 'Daairah',
   tagline: 'Where creative communication goes full circle.',
@@ -15,10 +16,10 @@ export const site = {
     { label: 'Facebook', href: 'https://www.facebook.com/DaairahCreative' },
   ],
   nav: [
-    { label: 'About', href: '/about/' },
-    { label: 'Work', href: '/work/' },
-    { label: 'Services', href: '/services/', mega: true },
-    { label: 'Contact', href: '/contact/' },
+    { label: 'About', href: u('/about/') },
+    { label: 'Work', href: u('/work/') },
+    { label: 'Services', href: u('/services/'), mega: true },
+    { label: 'Contact', href: u('/contact/') },
   ],
 };
 

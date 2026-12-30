@@ -1,4 +1,5 @@
 ---
+import { u } from '../lib/url';
 import { getCollection } from 'astro:content';
 import { Image } from 'astro:assets';
 import { DISCIPLINES } from '../content.config';
@@ -40,7 +41,7 @@ const tagsOf = (w: (typeof work)[number]) => [...(w.data.caseStudy ? ['Case stud
             </>
           );
           return w.data.caseStudy ? (
-            <a class:list={['card', { sq: i % 2 === 1 }]} href={`/work/${w.id}/`} data-cur="View" data-i={i} data-tags={tagsOf(w)} style={`--bg:${w.data.bg};--fg:${w.data.fg}`}>{inner}</a>
+            <a class:list={['card', { sq: i % 2 === 1 }]} href={u(`/work/${w.id}/`)} data-cur="View" data-i={i} data-tags={tagsOf(w)} style={`--bg:${w.data.bg};--fg:${w.data.fg}`}>{inner}</a>
           ) : (
             <button type="button" class:list={['card', { sq: i % 2 === 1 }]} data-lb={w.id} data-cur="Open" data-i={i} data-tags={tagsOf(w)} style={`--bg:${w.data.bg};--fg:${w.data.fg}`} aria-haspopup="dialog">{inner}</button>
           );
@@ -53,7 +54,7 @@ const tagsOf = (w: (typeof work)[number]) => [...(w.data.caseStudy ? ['Case stud
       const inner = (<><span class="st">{w.data.title}</span><span class="rt"><span class="nm">{w.data.client}</span><span class="th">{w.data.cover ? <Image src={w.data.cover} alt="" width={220} height={100} /> : <span class="tc-th">{w.data.metrics[0]?.value ?? 'Case study'}</span>}</span></span></>);
       const style = `--bg:${w.data.bg};--fg:${w.data.fg};--h:${hM[i % 5]}px;--m:${mM[i % 5]}%`;
       return w.data.caseStudy
-        ? <a class="sp" href={`/work/${w.id}/`} data-cur="View" data-tags={tagsOf(w)} style={style}>{inner}</a>
+        ? <a class="sp" href={u(`/work/${w.id}/`)} data-cur="View" data-tags={tagsOf(w)} style={style}>{inner}</a>
         : <button type="button" class="sp" data-lb={w.id} data-cur="Open" data-tags={tagsOf(w)} style={style} aria-haspopup="dialog">{inner}</button>;
     })}
   </div>
@@ -68,7 +69,7 @@ const tagsOf = (w: (typeof work)[number]) => [...(w.data.caseStudy ? ['Case stud
         <div class="tags" style="position:static">{w.data.tags.map((t) => <span>{t}</span>)}</div>
         <h2>{w.data.title}</h2>
         <p><b style="color:var(--cream)">{w.data.client}</b><br />{w.data.summary}</p>
-        <p><a class="pill solid" href="/contact/">Start a project like this</a></p>
+        <p><a class="pill solid" href={u('/contact/')}>Start a project like this</a></p>
       </div>
     </template>
   ))}

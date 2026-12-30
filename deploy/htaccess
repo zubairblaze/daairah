@@ -1,0 +1,50 @@
+# Daairah site on cPanel (Apache / LiteSpeed). Generated at build time from deploy/htaccess:
+# {{BASE}} is the folder the site lives in ("" at a domain root, "/daairah" for daairah.agency/daairah/).
+# Upload it with the rest of the site, into the same folder.
+
+Options -Indexes
+DirectoryIndex index.html
+ErrorDocument 404 {{BASE}}/404.html
+
+<IfModule mod_rewrite.c>
+RewriteEngine On
+RewriteBase {{BASE}}/
+
+# HTTPS and www are best handled by the host or Cloudflare. Only enable these if they are not
+# (with Cloudflare SSL set to "Flexible" they would cause a redirect loop).
+# RewriteCond %{HTTPS} off
+# RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+{{WP_REDIRECTS}}
+
+# Add the trailing slash to folder pages: .../about -> .../about/
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteCond %{REQUEST_URI} !/$
+RewriteRule ^(.*)$ {{BASE}}/$1/ [L,R=301]
+</IfModule>
+
+# Compression
+<IfModule mod_deflate.c>
+AddOutputFilterByType DEFLATE text/html text/css application/javascript text/javascript application/json image/svg+xml application/xml text/xml text/plain
+</IfModule>
+
+# Caching: hashed build files forever, pages always fresh
+<IfModule mod_headers.c>
+<FilesMatch "\.(html|xml|txt)$">
+Header set Cache-Control "no-cache"
+</FilesMatch>
+<If "%{REQUEST_URI} =~ m#/_astro/#">
+Header set Cache-Control "public, max-age=31536000, immutable"
+</If>
+<FilesMatch "\.(jpg|jpeg|png|webp|svg|ico|woff2)$">
+Header append Vary Accept-Encoding
+</FilesMatch>
+Header always set X-Content-Type-Options "nosniff"
+Header always set Referrer-Policy "strict-origin-when-cross-origin"
+Header always set X-Frame-Options "SAMEORIGIN"
+</IfModule>
+
+<IfModule mod_mime.c>
+AddType font/woff2 .woff2
+AddType image/webp .webp
+</IfModule>
