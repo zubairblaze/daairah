@@ -8,17 +8,9 @@ import WorkBrowser from '../components/WorkBrowser.astro';
 import Marquee from '../components/Marquee.astro';
 import Stats from '../components/Stats.astro';
 import Quotes from '../components/Quotes.astro';
-import porsche from '../assets/work/porsche.webp';
-import burger from '../assets/work/burger.webp';
-import corio from '../assets/work/corio-golf.webp';
-import gardenia from '../assets/work/gardenia.webp';
-import fiery from '../assets/work/fiery.webp';
-import zephyr from '../assets/work/zephyr-1.webp';
 const services = (await getCollection('services')).sort((a, b) => a.data.order - b.data.order);
-const reel = [
-  [zephyr, 'Zephyr Winter Essentials key visual'], [porsche, 'Porsche 911 key visual for Torque Motorsports'], [burger, 'Burger key visual'],
-  [corio, 'Corio shoes on a golf green'], [gardenia, 'Gardenia packaging'], [fiery, 'Fiery Chicken packaging'],
-] as const;
+const hero = (await getCollection('work')).filter((w) => w.data.caseStudy && w.data.cover && w.data.heroLine).sort((a, b) => a.data.order - b.data.order);
+const n2 = (i: number) => String(i + 1).padStart(2, '0');
 ---
 <Base title="Daairah" description="Daairah is a creative communications agency in Dubai, Pakistan and the US: branding, advertising, social media, performance marketing, animation and websites, from the brief to the launch.">
   <div id="load" slot="before" aria-hidden="true">
@@ -29,20 +21,21 @@ const reel = [
 
   <section id="hero" data-bg="#F8F3F2" data-tone="light" style="--sbg:#F8F3F2">
     <div class="hhead">
-      <h1><span class="line"><span>We take</span></span><span class="line"><span>brands</span></span><span class="line"><span class="rot" id="rot"><b>to the shelf.</b><b>online.</b><b>on screen.</b><b>all the way round.</b></span></span></h1>
-      <p class="line"><span>Branding, advertising, social, performance media, animation and websites, from the first idea to the launch. Dubai, Pakistan and the US.</span></p>
+      <h1><span class="line"><span>We take brands</span></span><span class="line"><span class="red">all the way round.</span></span></h1>
+      <p class="line"><span>Strategy, design, film and media, from the first idea to launch.</span></p>
+      <p class="line go-l"><span><a class="go" href={u('/work/')}>Explore selected work <span class="ar" aria-hidden="true">→</span></a></span></p>
     </div>
-    <div class="reel" id="reel" data-cur="Watch">
-      {reel.map(([src, alt], i) => (
-        <figure class:list={['sl', { on: i === 0 }]}>
-          <Image class="bg" src={src} alt="" widths={[800, 1400]} sizes="100vw" loading="eager" />
-          <Image class="fg" src={src} alt={alt} widths={[800, 1400]} sizes="100vw" loading="eager" />
-        </figure>
+    <div class="ring" id="ring" aria-hidden="true"></div>
+    <a class="frame" id="frame" href={u(`/work/${hero[0].id}/`)} data-cur="View" aria-label={`${hero[0].data.client} case study`}>
+      {hero.map((w, i) => (
+        <Image src={w.data.cover!} alt={w.data.coverAlt} class={i === 0 ? 'on' : ''} widths={[800, 1400, 2000]} sizes="(max-width:800px) 100vw, 90vw" loading="eager"
+          data-r={String(w.data.cover!.width / w.data.cover!.height)} data-pos={w.data.coverPos} data-href={u(`/work/${w.id}/`)} data-n={`${n2(i)} / ${w.data.client}`} data-d={w.data.heroLine} data-c={w.data.client} style={`object-position:${w.data.coverPos}`} />
       ))}
-      <a class="cap" id="cap" href={u('/work/')}><b>Selected work</b><span>See all projects →</span></a>
+    </a>
+    <div class="hcap" id="hcap">
+      <p aria-live="polite"><b id="hcn">{n2(0)} / {hero[0].data.client}</b> <span id="hcd">— {hero[0].data.heroLine}</span></p>
+      {hero.length > 1 && <div class="arw"><button type="button" id="hprev" aria-label="Previous project">←</button><button type="button" id="hnext" aria-label="Next project">→</button></div>}
     </div>
-    <div class="ring" id="ring" aria-hidden="true"><svg viewBox="0 0 200 200"><defs><path id="rp" d="M100,100 m-88,0 a88,88 0 1,1 176,0 a88,88 0 1,1 -176,0"/></defs><circle cx="100" cy="100" r="100" fill="none" stroke="#D2251F" stroke-width="1.4"/><g id="rt"><text><textPath href="#rp">BRANDING · ADVERTISING · SOCIAL · PERFORMANCE · ANIMATION · WEB · BRANDING · ADVERTISING ·</textPath></text></g></svg></div>
-    <div class="scrollcue" aria-hidden="true">Scroll</div>
   </section>
 
   <section id="clients" class="section" data-bg="#F8F3F2" data-tone="light" style="--sbg:#F8F3F2;padding-bottom:clamp(60px,8vw,120px)">
@@ -96,25 +89,27 @@ const reel = [
 <style is:global>
   #hero{position:relative;height:100vh;height:100svh;overflow:hidden}
   .hhead{position:absolute;left:var(--g);top:0;bottom:0;display:flex;flex-direction:column;justify-content:center;width:min(48%,760px);z-index:2}
-  .hhead h1{font-size:clamp(48px,8vw,96px)}
-  .rot{position:relative;display:block;height:1.1em;overflow:hidden;color:var(--red)}
-  .rot b{position:absolute;left:0;top:0;font-weight:500;white-space:nowrap}
-  .no-rot .rot b:not(:last-child){opacity:0}
-  .hhead p{max-width:36ch;margin:28px 0 0;font-size:clamp(16px,1.3vw,19px)}
-  .reel{position:absolute;inset:0;z-index:3;overflow:hidden;background:var(--night)}
-  /* Each slide: the whole key visual, fitted, over a blurred copy of itself. */
-  .reel .sl{position:absolute;inset:0;margin:0;opacity:0;transition:opacity .9s ease}
-  .reel .sl.on{opacity:1}
-  .reel .sl img{position:absolute;inset:0;width:100%;height:100%;box-sizing:border-box}
-  .reel .bg{object-fit:cover;filter:blur(36px) brightness(.55) saturate(1.2);transform:scale(1.15)}
-  .reel .fg{object-fit:contain;padding:var(--fgp,0)}
-  .reel .cap{position:absolute;left:calc(var(--capx,0px) + var(--g));bottom:calc(var(--capy,0px) + var(--g));color:#fff;font-size:15px;display:flex;gap:14px;align-items:baseline;opacity:0;text-shadow:0 1px 18px rgba(0,0,0,.45)}
-  .reel .cap b{font:500 clamp(28px,3vw,44px)/1 var(--disp);letter-spacing:-.03em}
-  .ring{position:absolute;z-index:4;pointer-events:none}
-  .ring svg{width:100%;height:100%;overflow:visible}
-  .ring text{font:500 11px var(--sans);letter-spacing:.06em;fill:var(--ink)}
-  .scrollcue{position:absolute;left:var(--g);bottom:24px;font-size:14px;z-index:2;color:var(--muted)}
-  @media(max-width:800px){.hhead{width:auto;right:var(--g);justify-content:flex-start;padding-top:20vh}.hhead p{display:none}}
+  .hhead h1{font-size:clamp(44px,5.3vw,84px)}
+  .hhead h1 .red{color:var(--red)}
+  @media(min-width:801px){.hhead h1 .line>span{white-space:nowrap}}
+  .hhead p{max-width:34ch;margin:26px 0 0;font-size:clamp(16px,1.3vw,19px)}
+  .hhead .go-l{margin-top:22px}
+  .go{display:inline-flex;align-items:center;gap:10px;min-height:44px;font-weight:500;color:var(--fg);text-decoration:none;border-bottom:1.5px solid currentColor;transition:color .2s}
+  .go:hover{color:var(--red)}
+  .go .ar{transition:transform .25s}.go:hover .ar{transform:translateX(4px)}
+  /* One project, framed by the circle. On scroll the frame opens to the image's own shape. */
+  .frame{position:absolute;z-index:3;display:block;overflow:hidden;background:var(--night);will-change:left,top,width,height,border-radius}
+  .frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .6s ease}
+  .frame img.on{opacity:1}
+  .ring{position:absolute;z-index:2;border:1.5px solid var(--red);border-radius:50%;pointer-events:none}
+  .hcap{position:absolute;z-index:4;display:flex;align-items:center;gap:18px;font-size:15px}
+  .hcap p{margin:0;max-width:36ch}
+  .hcap b{font-weight:600}
+  .hcap span{color:var(--fgm)}
+  .arw{display:flex;gap:8px;flex:none}
+  .arw button{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--fg);background:transparent;color:var(--fg);font:500 18px var(--sans);cursor:pointer;transition:background .2s,border-color .2s,color .2s}
+  .arw button:hover,.arw button:focus-visible{background:var(--red);border-color:var(--red);color:#fff}
+  @media(max-width:800px){.hhead{width:auto;right:var(--g);justify-content:flex-start;padding-top:96px}.hhead p{margin-top:16px;font-size:16px}.hhead .go-l{margin-top:8px}.hcap{left:var(--g);right:var(--g)}}
   #services{position:relative;overflow:hidden}
   .hz{height:100vh;height:100svh;display:flex;align-items:center}
   .track{display:flex;gap:clamp(16px,2vw,32px);padding:0 var(--g);will-change:transform}
