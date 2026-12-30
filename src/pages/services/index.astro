@@ -1,4 +1,5 @@
 ---
+import { u } from '../../lib/url';
 import { getCollection } from 'astro:content';
 import { Image } from 'astro:assets';
 import Base from '../../layouts/Base.astro';
@@ -13,12 +14,12 @@ const services = (await getCollection('services')).sort((a, b) => a.data.order -
     <div class="wrap rows" style="padding-bottom:var(--chapter-pad)">
       {services.map((s) => (
         <article class="row">
-          <a class="rim rv" href={`/services/${s.id}/`} data-cur="Explore" tabindex="-1" aria-hidden="true"><Image src={s.data.image} alt="" widths={[600, 1000]} sizes="(max-width:800px) 92vw, 46vw" /></a>
+          <a class="rim rv" href={u(`/services/${s.id}/`)} data-cur="Explore" tabindex="-1" aria-hidden="true"><Image src={s.data.image} alt="" widths={[600, 1000]} sizes="(max-width:800px) 92vw, 46vw" /></a>
           <div class="rv">
             <h2>{s.data.title}</h2>
             <p>{s.data.lead}</p>
             <ul class="chiprow">{s.data.chips.map((c) => <li>{c}</li>)}</ul>
-            <a class="pill solid" href={`/services/${s.id}/`}>Explore {s.data.title} <span class="ar" aria-hidden="true">→</span></a>
+            <a class="pill solid" href={u(`/services/${s.id}/`)}>Explore {s.data.title} <span class="ar" aria-hidden="true">→</span></a>
           </div>
         </article>
       ))}
