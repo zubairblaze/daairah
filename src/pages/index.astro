@@ -33,7 +33,12 @@ const reel = [
       <p class="line"><span>Branding, advertising, social, performance media, animation and websites, from the first idea to the launch. Dubai, Pakistan and the US.</span></p>
     </div>
     <div class="reel" id="reel" data-cur="Watch">
-      {reel.map(([src, alt], i) => <Image src={src} alt={alt} class={i === 0 ? 'on' : ''} widths={[800, 1400]} sizes="100vw" loading="eager" />)}
+      {reel.map(([src, alt], i) => (
+        <figure class:list={['sl', { on: i === 0 }]}>
+          <Image class="bg" src={src} alt="" widths={[800, 1400]} sizes="100vw" loading="eager" />
+          <Image class="fg" src={src} alt={alt} widths={[800, 1400]} sizes="100vw" loading="eager" />
+        </figure>
+      ))}
       <a class="cap" id="cap" href={u('/work/')}><b>Selected work</b><span>See all projects →</span></a>
     </div>
     <div class="ring" id="ring" aria-hidden="true"><svg viewBox="0 0 200 200"><defs><path id="rp" d="M100,100 m-88,0 a88,88 0 1,1 176,0 a88,88 0 1,1 -176,0"/></defs><circle cx="100" cy="100" r="100" fill="none" stroke="#D2251F" stroke-width="1.4"/><g id="rt"><text><textPath href="#rp">BRANDING · ADVERTISING · SOCIAL · PERFORMANCE · ANIMATION · WEB · BRANDING · ADVERTISING ·</textPath></text></g></svg></div>
@@ -90,16 +95,20 @@ const reel = [
 
 <style is:global>
   #hero{position:relative;height:100vh;height:100svh;overflow:hidden}
-  .hhead{position:absolute;left:var(--g);top:0;bottom:0;display:flex;flex-direction:column;justify-content:center;width:min(60%,820px);z-index:2}
+  .hhead{position:absolute;left:var(--g);top:0;bottom:0;display:flex;flex-direction:column;justify-content:center;width:min(48%,760px);z-index:2}
   .hhead h1{font-size:clamp(48px,8vw,96px)}
   .rot{position:relative;display:block;height:1.1em;overflow:hidden;color:var(--red)}
   .rot b{position:absolute;left:0;top:0;font-weight:500;white-space:nowrap}
   .no-rot .rot b:not(:last-child){opacity:0}
   .hhead p{max-width:36ch;margin:28px 0 0;font-size:clamp(16px,1.3vw,19px)}
   .reel{position:absolute;inset:0;z-index:3;overflow:hidden;background:var(--night)}
-  .reel img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .9s ease}
-  .reel img.on{opacity:1}
-  .reel .cap{position:absolute;left:var(--g);bottom:var(--g);color:#fff;font-size:15px;display:flex;gap:14px;align-items:baseline;opacity:0}
+  /* Each slide: the whole key visual, fitted, over a blurred copy of itself. */
+  .reel .sl{position:absolute;inset:0;margin:0;opacity:0;transition:opacity .9s ease}
+  .reel .sl.on{opacity:1}
+  .reel .sl img{position:absolute;inset:0;width:100%;height:100%;box-sizing:border-box}
+  .reel .bg{object-fit:cover;filter:blur(36px) brightness(.55) saturate(1.2);transform:scale(1.15)}
+  .reel .fg{object-fit:contain;padding:var(--fgp,0)}
+  .reel .cap{position:absolute;left:calc(var(--capx,0px) + var(--g));bottom:calc(var(--capy,0px) + var(--g));color:#fff;font-size:15px;display:flex;gap:14px;align-items:baseline;opacity:0;text-shadow:0 1px 18px rgba(0,0,0,.45)}
   .reel .cap b{font:500 clamp(28px,3vw,44px)/1 var(--disp);letter-spacing:-.03em}
   .ring{position:absolute;z-index:4;pointer-events:none}
   .ring svg{width:100%;height:100%;overflow:visible}
