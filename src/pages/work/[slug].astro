@@ -19,7 +19,7 @@ const meta = [['Client', d.client], ['Services', d.services.join(', ')], ['Indus
     <PageHead title={d.title} crumbs={[{ label: 'Work', href: u('/work/') }, { label: 'Case study', href: Astro.url.pathname }]} lead={text ? d.headline : d.summary} />
     <div class="wrap">
       {d.cover ? (
-        <div class:list={['cs-hero rv', { tall: d.cover.height > d.cover.width }]} style={`--bg:${d.bg}`} data-cur="Scroll"><Image src={d.cover} alt={d.coverAlt} widths={[800, 1400, 2000]} sizes="(max-width:1440px) 94vw, 1344px" loading="eager" /></div>
+        <div class:list={['cs-hero rv', { tall: d.cover.height > d.cover.width * 0.8 }]} style={`--bg:${d.bg}${d.cover.width > d.cover.height * 2.1 ? `;aspect-ratio:${d.cover.width}/${d.cover.height}` : ''}`} data-cur="Scroll"><Image src={d.cover} alt={d.coverAlt} widths={[800, 1400, 2000]} sizes="(max-width:1440px) 94vw, 1344px" loading="eager" /></div>
       ) : (
         <div class="cs-type rv"><TypeCover w={w} size="hero" /></div>
       )}
